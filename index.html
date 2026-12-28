@@ -1,0 +1,3619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>LearnSmart AI — Kịch bản &amp; Chuyên sâu bảo vệ ĐATN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Light — Warm Editorial Paper */
+      --bg-page: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece4;
+      --bg-glass: rgba(247, 245, 240, 0.88);
+      --bg-dock: rgba(24, 24, 27, 0.92);
+      --dock-text: #fafafa;
+      --dock-muted: rgba(250, 250, 250, 0.65);
+
+      --text-primary: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+
+      --accent: #4338ca;
+      --accent-soft: rgba(67, 56, 202, 0.08);
+      --accent-border: rgba(67, 56, 202, 0.22);
+
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.08);
+      --teal-border: rgba(15, 118, 110, 0.25);
+
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.09);
+      --amber-border: rgba(217, 119, 6, 0.35);
+
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.08);
+      --rose-border: rgba(190, 18, 60, 0.25);
+
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.16);
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -8px rgba(24, 24, 27, 0.06);
+      --shadow-dock: 0 12px 32px -4px rgba(0, 0, 0, 0.28);
+
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-scale: 1;
+      --header-h: 98px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0c0e14;
+        --bg-surface: #141722;
+        --bg-subtle: #1c2030;
+        --bg-glass: rgba(12, 14, 20, 0.88);
+        --bg-dock: rgba(28, 32, 48, 0.94);
+        --dock-text: #f4f4f5;
+        --dock-muted: rgba(244, 244, 245, 0.6);
+
+        --text-primary: #f4f4f5;
+        --text-secondary: #d4d4d8;
+        --text-muted: #9ca3af;
+
+        --accent: #818cf8;
+        --accent-soft: rgba(129, 140, 248, 0.12);
+        --accent-border: rgba(129, 140, 248, 0.28);
+
+        --teal: #2dd4bf;
+        --teal-soft: rgba(45, 212, 191, 0.1);
+        --teal-border: rgba(45, 212, 191, 0.28);
+
+        --amber: #fbbf24;
+        --amber-soft: rgba(251, 191, 36, 0.1);
+        --amber-border: rgba(251, 191, 36, 0.34);
+
+        --rose: #fb7185;
+        --rose-soft: rgba(251, 113, 133, 0.1);
+        --rose-border: rgba(251, 113, 133, 0.28);
+
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+        --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+      --bg-page: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece4;
+      --bg-glass: rgba(247, 245, 240, 0.88);
+      --bg-dock: rgba(24, 24, 27, 0.92);
+      --dock-text: #fafafa;
+      --dock-muted: rgba(250, 250, 250, 0.65);
+      --text-primary: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --accent: #4338ca;
+      --accent-soft: rgba(67, 56, 202, 0.08);
+      --accent-border: rgba(67, 56, 202, 0.22);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.08);
+      --teal-border: rgba(15, 118, 110, 0.25);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.09);
+      --amber-border: rgba(217, 119, 6, 0.35);
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.08);
+      --rose-border: rgba(190, 18, 60, 0.25);
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.16);
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -8px rgba(24, 24, 27, 0.06);
+      --shadow-dock: 0 12px 32px -4px rgba(0, 0, 0, 0.28);
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+      --bg-page: #0c0e14;
+      --bg-surface: #141722;
+      --bg-subtle: #1c2030;
+      --bg-glass: rgba(12, 14, 20, 0.88);
+      --bg-dock: rgba(28, 32, 48, 0.94);
+      --dock-text: #f4f4f5;
+      --dock-muted: rgba(244, 244, 245, 0.6);
+      --text-primary: #f4f4f5;
+      --text-secondary: #d4d4d8;
+      --text-muted: #9ca3af;
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.12);
+      --accent-border: rgba(129, 140, 248, 0.28);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.1);
+      --teal-border: rgba(45, 212, 191, 0.28);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.1);
+      --amber-border: rgba(251, 191, 36, 0.34);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.1);
+      --rose-border: rgba(251, 113, 133, 0.28);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+      --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (prefers-color-scheme: light) {
+      html[data-paper="sepia"] {
+        --bg-page: #f2ead9;
+        --bg-surface: #faf5e8;
+        --bg-subtle: #e9dec7;
+        --bg-glass: rgba(242, 234, 217, 0.9);
+        --text-primary: #2d2418;
+        --text-secondary: #4e402e;
+        --text-muted: #7b6a53;
+        --border: rgba(65, 48, 25, 0.11);
+        --border-strong: rgba(65, 48, 25, 0.2);
+      }
+    }
+
+    html[data-paper="sepia"]:has(> head > meta[name="color-scheme"][content="light"]) {
+      --bg-page: #f2ead9;
+      --bg-surface: #faf5e8;
+      --bg-subtle: #e9dec7;
+      --bg-glass: rgba(242, 234, 217, 0.9);
+      --text-primary: #2d2418;
+      --text-secondary: #4e402e;
+      --text-muted: #7b6a53;
+      --border: rgba(65, 48, 25, 0.11);
+      --border-strong: rgba(65, 48, 25, 0.2);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 14px);
+      accent-color: var(--accent);
+      scrollbar-color: var(--text-muted) transparent;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.65;
+      text-align: start;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Scroll progress hairline */
+    #scroll-progress {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes grow-progress {
+          from { transform: scaleX(0); }
+          to { transform: scaleX(1); }
+        }
+        #scroll-progress {
+          animation: grow-progress auto linear;
+          animation-timeline: scroll(root block);
+        }
+      }
+    }
+
+    /* Sticky Top Header + Tabs */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .topbar-inner {
+      max-width: 66ch;
+      margin-inline: auto;
+      min-block-size: 52px;
+      padding: 6px 16px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .topbar-part {
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-slide {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 999px;
+      min-block-size: 36px;
+      min-inline-size: 36px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:active { transform: scale(0.96); }
+
+    .pill-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Accessible Tab Bar (Modern Web Guidance) */
+    .tablist-wrap {
+      max-width: 66ch;
+      margin-inline: auto;
+      padding: 0 16px;
+    }
+
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 4px;
+      scroll-snap-type: inline proximity;
+    }
+
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      position: relative;
+      flex: 1 0 auto;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      min-block-size: 44px;
+      padding: 8px 14px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      touch-action: manipulation;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .tab-btn[aria-selected="true"] .tab-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Tab Panel Container (no padding/border directly on [role="tabpanel"]) */
+    .panels-grid {
+      display: grid;
+    }
+
+    .panels-grid > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .panel-inner {
+      max-width: 64ch;
+      margin-inline: auto;
+      padding: 16px 16px 24px;
+    }
+
+    /* Editorial Hero Cover */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset-block-start: -60px;
+      inset-inline-end: -50px;
+      width: 210px;
+      height: 210px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.26rem, 1.05rem + 1vw, 1.62rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.26;
+      text-wrap: balance;
+    }
+
+    .hero-topic {
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    @media (min-width: 500px) {
+      .hero-meta {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+    }
+
+    .hero-meta-row dt {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-row dd {
+      margin: 0;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Quick Horizontal Chapter Chips */
+    .chapter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 2px 4px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .chapter-strip::-webkit-scrollbar { display: none; }
+
+    .chapter-chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chapter-chip:active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Part Section Divider */
+    .part-section {
+      margin-top: 28px;
+    }
+
+    .part-banner {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 12px;
+      padding: 0 4px;
+    }
+
+    .part-roman {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 8px;
+      padding: 2px 8px;
+      flex-shrink: 0;
+    }
+
+    .part-banner h2 {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    /* Slide / Topic Cards */
+    .slide-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.focus-mode .slide-card:not(.is-current) {
+      opacity: 0.42;
+    }
+
+    body.focus-mode .slide-card.is-current {
+      border-color: var(--accent-border);
+    }
+
+    .slide-card.is-priority {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, var(--amber-soft) 0%, var(--bg-surface) 72px);
+    }
+
+    .slide-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .slide-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .priority-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 0.98rem + 0.38vw, 1.18rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.32;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .time-badge {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Script & Deep Dive Prose */
+    .script-body {
+      font-size: calc(clamp(1.01rem, 0.96rem + 0.28vw, 1.12rem) * var(--font-scale));
+      line-height: 1.72;
+      color: var(--text-primary);
+    }
+
+    .script-body p {
+      margin: 0 0 0.85em;
+      text-wrap: pretty;
+    }
+
+    .script-body p:last-child { margin-bottom: 0; }
+
+    .script-body h4 {
+      margin: 1.25em 0 0.55em;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-wrap: balance;
+    }
+
+    .script-body h4:first-child { margin-top: 0; }
+
+    .script-body ul {
+      margin: 0.4em 0 0.9em;
+      padding-inline-start: 1.25em;
+    }
+
+    .script-body li {
+      margin-bottom: 0.4em;
+    }
+
+    /* Math / KaTeX Mobile Scrolling */
+    .math-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .katex-display {
+      margin: 0.4em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 4px;
+      max-width: 100%;
+    }
+
+    /* Inline Mini Callouts inside Deep Dive */
+    .mini-box {
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .mini-box.is-speech {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      border-inline-start: 3.5px solid var(--accent);
+    }
+
+    .mini-box.is-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-inline-start: 3.5px solid var(--amber);
+    }
+
+    .mini-box.is-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      border-inline-start: 3.5px solid var(--teal);
+    }
+
+    .mini-box-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .mini-box.is-warn .mini-box-title { color: var(--amber); }
+    .mini-box.is-teal .mini-box-title { color: var(--teal); }
+
+    /* Native Mobile Flow Diagrams (replacing raw Mermaid) */
+    .flow-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin: 12px 0 14px;
+    }
+
+    .flow-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .flow-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-node {
+      width: min(100%, 34ch);
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text-primary);
+      line-height: 1.4;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .flow-node.is-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .flow-node.is-teal {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      color: var(--teal);
+    }
+
+    .flow-node.is-decision {
+      border-style: dashed;
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-radius: 999px;
+    }
+
+    .flow-arrow {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.2;
+    }
+
+    .flow-branch {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .flow-branch.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .flow-branch-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+    }
+
+    .flow-branch-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .flow-branch-col .flow-node {
+      width: 100%;
+      font-size: 0.78rem;
+      padding: 6px 8px;
+    }
+
+    /* Slide 17 — Connected Demo Timeline */
+    .demo-note {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 10px 13px;
+      border-radius: 12px;
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .demo-timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-inline-start: 22px;
+    }
+
+    .demo-timeline::before {
+      content: "";
+      position: absolute;
+      inset-block: 10px 10px;
+      inset-inline-start: 7px;
+      width: 2px;
+      background: var(--teal-border);
+      border-radius: 2px;
+    }
+
+    .demo-stage {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 14px 13px;
+      background: var(--bg-surface);
+    }
+
+    .demo-stage::before {
+      content: attr(data-step);
+      position: absolute;
+      inset-inline-start: -24px;
+      inset-block-start: 14px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 3px var(--bg-surface);
+    }
+
+    .demo-stage h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--teal);
+      text-wrap: balance;
+    }
+
+    .demo-action {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      color: var(--teal);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .demo-action svg {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Data Tables (Modern Web Guidance) */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .table-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+
+    .table-intro {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-align: start;
+      padding: 9px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border-strong);
+      text-wrap: balance;
+    }
+
+    tbody th, tbody td {
+      text-align: start;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody th {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Stacked responsive layout for 2-column semantic tables on narrow phones */
+    .table-stackable {
+      --label-2: "Giá trị khoa học";
+    }
+
+    @container (width < 460px) {
+      .table-stackable, .table-stackable thead, .table-stackable tbody, .table-stackable tr, .table-stackable th, .table-stackable td {
+        display: block;
+      }
+      .table-stackable thead { display: none; }
+      .table-stackable tbody tr {
+        border-bottom: 1px solid var(--border);
+      }
+      .table-stackable tbody tr:last-child { border-bottom: none; }
+      .table-stackable tbody th {
+        background: var(--accent-soft);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+      .table-stackable tbody td {
+        border-bottom: none;
+        padding: 9px 12px;
+        background: var(--bg-surface);
+        color: var(--text-secondary);
+      }
+      .table-stackable tbody td::before {
+        content: attr(data-col);
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+    }
+
+    /* Key Conclusion & Timing Callout */
+    .callout {
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .callout-key {
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--bg-surface) 100%);
+      border-color: var(--accent-border);
+    }
+
+    .callout-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .callout-key h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      text-wrap: balance;
+    }
+
+    .callout-hint {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .callout-key blockquote {
+      margin: 0;
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-inline-start: 3.5px solid var(--accent);
+      font-size: calc(clamp(1.01rem, 0.96rem + 0.28vw, 1.12rem) * var(--font-scale));
+      line-height: 1.72;
+      text-wrap: pretty;
+    }
+
+    .callout-note {
+      background: var(--bg-surface);
+      border-color: var(--amber-border);
+    }
+
+    .callout-note .callout-label { color: var(--amber); }
+
+    .callout-note p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    /* Sleek Floating Bottom Island Dock */
+    .bottom-dock {
+      position: fixed;
+      inset-block-end: calc(12px + env(safe-area-inset-bottom, 0px));
+      inset-inline: 14px;
+      z-index: 45;
+      max-width: 440px;
+      margin-inline: auto;
+      background: var(--bg-dock);
+      color: var(--dock-text);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: var(--shadow-dock);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dock-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--dock-text);
+      border-radius: 999px;
+      min-block-size: 40px;
+      min-inline-size: 40px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.15s ease;
+    }
+
+    .dock-btn:hover,
+    .dock-btn:active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .dock-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .dock-timer {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--dock-text);
+      border-radius: 999px;
+      min-block-size: 40px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dock-muted);
+    }
+
+    .dock-timer.is-running {
+      background: rgba(99, 102, 241, 0.28);
+      border-color: rgba(129, 140, 248, 0.55);
+    }
+
+    .dock-timer.is-running .timer-dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .dock-timer.is-overtime {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+
+    .dock-timer.is-overtime .timer-dot { background: #fbbf24; }
+
+    /* Bottom Sheet Dialogs */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: min(100%, 64ch);
+      max-block-size: 84dvh;
+      margin: auto auto 0;
+      padding: 0;
+      box-shadow: var(--shadow-dock);
+    }
+
+    @media (min-width: 600px) {
+      dialog {
+        border-radius: 22px;
+        margin: auto;
+      }
+    }
+
+    dialog::backdrop {
+      background: rgba(9, 11, 17, 0.58);
+      backdrop-filter: blur(4px);
+    }
+
+    .sheet-head {
+      position: sticky;
+      top: 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .sheet-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .sheet-body {
+      padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+
+    .toc-group-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 16px 0 8px;
+    }
+
+    .toc-group-title:first-child { margin-top: 0; }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 10px 13px;
+      min-block-size: 44px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .toc-link:active {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .toc-link strong {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .toc-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-row:last-child { border-bottom: none; }
+
+    .setting-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .setting-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 8px 11px;
+      min-block-size: 38px;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    @media print {
+      .topbar, .bottom-dock, #scroll-progress, .chapter-strip {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding-bottom: 0;
+      }
+      .slide-card, .hero, .callout, .table-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-meta">
+        <span class="topbar-part" id="active-part-label">LearnSmart AI • ĐATN</span>
+        <span class="topbar-slide" id="active-slide-label">Kịch bản thuyết trình (10 phút)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="pill-btn" id="focus-btn" aria-pressed="false" title="Làm mờ các mục khác">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/></svg>
+          <span>Tập trung</span>
+        </button>
+        <button type="button" class="pill-btn" id="open-toc-btn" aria-haspopup="dialog" aria-controls="toc-dialog" aria-label="Mục lục">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button type="button" class="pill-btn" id="open-settings-btn" aria-haspopup="dialog" aria-controls="settings-dialog" aria-label="Cài đặt hiển thị">
+          Aa
+        </button>
+      </div>
+    </div>
+
+    <div class="tablist-wrap">
+      <div class="tablist" focusgroup="tablist nomemory" role="tablist" aria-label="Nội dung bảo vệ đồ án">
+        <button type="button" class="tab-btn" role="tab" id="tab-script" aria-selected="true" focusgroupstart>
+          <span>Kịch bản 10 phút</span>
+          <span class="tab-badge">20 slide</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-deep" aria-selected="false">
+          <span>Chuyên sâu RL · CQL · RAG</span>
+          <span class="tab-badge">34 mục</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="panels-grid">
+    <!-- ==================== TAB 1: KỊCH BẢN 10 PHÚT ==================== -->
+    <div id="panel-script" role="tabpanel" aria-labelledby="tab-script" tabindex="0">
+      <div class="panel-inner">
+        <section class="hero" aria-labelledby="doc-title-1">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Kịch bản bảo vệ đồ án tốt nghiệp</span>
+          </div>
+          <h1 id="doc-title-1">LearnSmart AI</h1>
+          <p class="hero-topic">
+            Xây dựng hệ thống học tập lập trình thích ứng tích hợp trí tuệ nhân tạo và đề xuất lộ trình bằng học tăng cường.
+          </p>
+          <dl class="hero-meta">
+            <div class="hero-meta-row">
+              <dt>Sinh viên</dt>
+              <dd>Nguyễn Phạm Minh Trí</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Giảng viên hướng dẫn</dt>
+              <dd>TS. Huỳnh Nguyễn Thành Luân</dd>
+            </div>
+            <div class="hero-meta-row">
+              <dt>Thời lượng dự kiến</dt>
+              <dd>10 phút (gồm 2 phút demo)</dd>
+            </div>
+          </dl>
+        </section>
+
+        <nav class="chapter-strip" aria-label="Chuyển nhanh theo phần">
+          <a class="chapter-chip" href="#part-1">I. Đặt vấn đề</a>
+          <a class="chapter-chip" href="#part-2">II. Thiết kế &amp; MDP</a>
+          <a class="chapter-chip" href="#part-3">III. Offline RL &amp; CQL</a>
+          <a class="chapter-chip" href="#part-4">IV. Thực nghiệm (★)</a>
+          <a class="chapter-chip" href="#part-5">V. RAG</a>
+          <a class="chapter-chip" href="#part-6">VI. Demo 2 phút</a>
+          <a class="chapter-chip" href="#part-7">VII. Kết luận</a>
+          <a class="chapter-chip" href="#defense-notes">5 Luận điểm</a>
+        </nav>
+
+        <!-- PHẦN I -->
+        <section class="part-section" id="part-1" data-part="PHẦN I. GIỚI THIỆU VÀ ĐẶT VẤN ĐỀ NGHIÊN CỨU">
+          <div class="part-banner">
+            <span class="part-roman">I</span>
+            <h2>Giới thiệu và đặt vấn đề nghiên cứu</h2>
+          </div>
+
+          <article class="slide-card is-current" id="slide-1" data-slide-title="Slide 1. Giới thiệu đề tài">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 01</span></div>
+                <h3 class="slide-title">Giới thiệu đề tài</h3>
+              </div>
+              <span class="time-badge">0:25</span>
+            </div>
+            <div class="script-body">
+              <p>Kính thưa quý thầy cô trong Hội đồng bảo vệ đồ án tốt nghiệp.</p>
+              <p>Em tên là Nguyễn Phạm Minh Trí, sinh viên lớp D22CNTT02, thuộc Viện Công nghệ số, Trường Đại học Thủ Dầu Một.</p>
+              <p>Dưới sự hướng dẫn của Tiến sĩ Huỳnh Nguyễn Thành Luân, em xin trình bày đồ án tốt nghiệp với đề tài “Xây dựng hệ thống học tập lập trình thích ứng tích hợp trí tuệ nhân tạo và đề xuất lộ trình bằng học tăng cường”, với tên hệ thống là LearnSmart AI.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-2" data-slide-title="Slide 2. Nội dung trình bày">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 02</span></div>
+                <h3 class="slide-title">Nội dung trình bày</h3>
+              </div>
+              <span class="time-badge">0:10</span>
+            </div>
+            <div class="script-body">
+              <p>Nội dung trình bày của em tập trung vào ba vấn đề chính, bao gồm cơ sở hình thành đề tài, phương pháp xây dựng và đánh giá mô hình đề xuất lộ trình học tập, cuối cùng là kết quả đạt được cùng những định hướng phát triển tiếp theo.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-3" data-slide-title="Slide 3. Cơ sở lý thuyết và phương pháp nghiên cứu">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 03</span></div>
+                <h3 class="slide-title">Cơ sở lý thuyết và phương pháp nghiên cứu</h3>
+              </div>
+              <span class="time-badge">0:30</span>
+            </div>
+            <div class="script-body">
+              <p>Cơ sở khoa học của đề tài được xây dựng trên nền tảng học tăng cường ngoại tuyến, hay Offline Reinforcement Learning.</p>
+              <p>Đây là phương pháp cho phép mô hình học cách đưa ra quyết định từ dữ liệu tương tác đã được thu thập trước đó, qua đó hạn chế nhu cầu thử nghiệm trực tiếp trên người học trong quá trình huấn luyện.</p>
+              <p>Trong nghiên cứu này, em lựa chọn Conservative Q-Learning, gọi tắt là CQL, làm phương pháp nghiên cứu chính.</p>
+              <p>Để đánh giá khách quan hiệu quả của phương pháp, em tiến hành đối chứng với DQN, CQL không có thành phần phạt, phương pháp học bắt chước, IQL và phương pháp đề xuất dựa trên quy tắc sư phạm.</p>
+              <p>Việc lựa chọn nhiều phương pháp đối chứng nhằm xác định mức độ đóng góp thực sự của từng cơ chế trong bài toán đề xuất lộ trình học tập.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-4" data-slide-title="Slide 4. Lý do chọn đề tài và câu hỏi nghiên cứu">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 04</span></div>
+                <h3 class="slide-title">Lý do chọn đề tài và câu hỏi nghiên cứu</h3>
+              </div>
+              <span class="time-badge">0:40</span>
+            </div>
+            <div class="script-body">
+              <p>Trong quá trình học lập trình, mỗi sinh viên có sự khác biệt về nền tảng kiến thức, khả năng tư duy và tốc độ tiếp thu. Vì vậy, việc áp dụng cùng một trình tự bài tập cho tất cả sinh viên có thể dẫn đến sự chênh lệch về hiệu quả học tập.</p>
+              <p>Mặt khác, các hệ thống chấm bài trực tuyến hiện nay có khả năng thu thập một lượng lớn dữ liệu về lịch sử thực hành. Việc khai thác nguồn dữ liệu này để hỗ trợ ra quyết định sư phạm vẫn còn nhiều thách thức.</p>
+              <p>Đặc biệt, dữ liệu lịch sử thường phân bố không đồng đều. Những bài tập ít được lựa chọn có thể khiến mô hình ước lượng sai lợi ích học tập trong tương lai.</p>
+              <p>Từ vấn đề đó, em đặt ra ba câu hỏi nghiên cứu.</p>
+              <p>Thứ nhất, lịch sử thực hành có đủ khả năng phản ánh và dự báo kết quả học tập của sinh viên hay không?</p>
+              <p>Thứ hai, thành phần bảo thủ trong CQL có giúp cải thiện hiệu quả lựa chọn bài tập khi dữ liệu có độ bao phủ hạn chế hay không?</p>
+              <p>Và thứ ba, phương pháp học tăng cường có mang lại lợi ích cao hơn các quy tắc sư phạm truyền thống hay không?</p>
+              <p>Đây cũng là những vấn đề xuyên suốt quá trình xây dựng và đánh giá đề tài.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN II -->
+        <section class="part-section" id="part-2" data-part="PHẦN II. THIẾT KẾ HỆ THỐNG VÀ MÔ HÌNH HÓA BÀI TOÁN">
+          <div class="part-banner">
+            <span class="part-roman">II</span>
+            <h2>Thiết kế hệ thống và mô hình hóa bài toán</h2>
+          </div>
+
+          <article class="slide-card" id="slide-5" data-slide-title="Slide 5. Kiến trúc tổng thể hệ thống LearnSmart AI">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 05</span></div>
+                <h3 class="slide-title">Kiến trúc tổng thể hệ thống LearnSmart AI</h3>
+              </div>
+              <span class="time-badge">0:30</span>
+            </div>
+            <div class="script-body">
+              <p>Xuất phát từ những vấn đề nghiên cứu vừa trình bày, em xây dựng LearnSmart AI theo kiến trúc phân tách chức năng, trong đó quá trình quản lý học tập, đánh giá năng lực và hỗ trợ bằng trí tuệ nhân tạo được tổ chức thành các thành phần độc lập.</p>
+              <p>Hệ thống sử dụng React cho giao diện người dùng, Spring Boot để xử lý nghiệp vụ, PostgreSQL để quản lý dữ liệu và Python cho các dịch vụ trí tuệ nhân tạo.</p>
+              <p>Điểm đáng chú ý trong kiến trúc này là sự phân tách giữa hai nhiệm vụ.</p>
+              <p>Nhiệm vụ thứ nhất là xác định người học nên tiếp tục học nội dung nào.</p>
+              <p>Nhiệm vụ thứ hai là hỗ trợ người học hiểu và giải quyết những khó khăn trong quá trình tiếp thu kiến thức.</p>
+              <p>Cách tổ chức này tạo điều kiện để từng thành phần được phát triển và đánh giá độc lập.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-6" data-slide-title="Slide 6. Cơ chế đánh giá năng lực và đề xuất học tập">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 06</span></div>
+                <h3 class="slide-title">Cơ chế đánh giá năng lực và đề xuất học tập</h3>
+              </div>
+              <span class="time-badge">0:35</span>
+            </div>
+            <div class="script-body">
+              <p>Để thực hiện cá nhân hóa, trước hết hệ thống cần có cơ sở định lượng mức độ tiếp thu kiến thức của từng sinh viên.</p>
+              <p>Trong phạm vi hệ thống hiện tại, em sử dụng chỉ số Familiarity, được xác định thông qua tỷ lệ giữa số lượt nộp bài thành công và tổng số lượt thực hiện theo từng chủ đề.</p>
+              <p>Chẳng hạn, một sinh viên có 17 lượt nộp thành công trên tổng số 20 lượt thực hiện về mảng sẽ có chỉ số Familiarity bằng 85%.</p>
+              <p>Tuy nhiên, chỉ số này chủ yếu phản ánh kết quả thực hành trong quá khứ và chưa thể hiện đầy đủ lợi ích của những quyết định học tập trong tương lai.</p>
+              <p>Một sinh viên có tỷ lệ thành công cao ở chủ đề mảng vẫn có thể cần tiếp tục luyện tập nâng cao hoặc chuyển sang một chủ đề liên quan.</p>
+              <p>Chính hạn chế này là cơ sở để em nghiên cứu khả năng ứng dụng học tăng cường vào bài toán lựa chọn bài tập theo chuỗi.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-7" data-slide-title="Slide 7. Mô hình hóa bài toán bằng quá trình quyết định Markov">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 07</span></div>
+                <h3 class="slide-title">Mô hình hóa bài toán bằng quá trình quyết định Markov</h3>
+              </div>
+              <span class="time-badge">0:30</span>
+            </div>
+            <div class="script-body">
+              <p>Trong nghiên cứu, em tiếp cận quá trình học tập như một chuỗi các quyết định có sự phụ thuộc theo thời gian.</p>
+              <p>Mỗi bài tập được lựa chọn đều có khả năng làm thay đổi trạng thái kiến thức của sinh viên, từ đó ảnh hưởng đến hiệu quả tiếp thu những nội dung tiếp theo.</p>
+              <p>Trên cơ sở đó, bài toán được mô hình hóa dưới dạng quá trình quyết định Markov.</p>
+              <p>Trạng thái người học được biểu diễn bằng 67 đặc trưng, phản ánh lịch sử thực hành, kết quả gần nhất và mức độ làm chủ kiến thức ước lượng.</p>
+              <p>Không gian hành động gồm 40 lựa chọn, được hình thành từ tám chủ đề và năm mức độ khó.</p>
+              <p>Mỗi chuỗi học tập gồm 20 lượt, với mục tiêu tối đa hóa mức độ tiến bộ của người học sau toàn bộ quá trình luyện tập.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN III -->
+        <section class="part-section" id="part-3" data-part="PHẦN III. PHƯƠNG PHÁP HỌC TĂNG CƯỜNG NGOẠI TUYẾN">
+          <div class="part-banner">
+            <span class="part-roman">III</span>
+            <h2>Phương pháp học tăng cường ngoại tuyến</h2>
+          </div>
+
+          <article class="slide-card" id="slide-8" data-slide-title="Slide 8. Nguyên lý hoạt động của DQN và Conservative Q-Learning">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 08</span></div>
+                <h3 class="slide-title">Nguyên lý hoạt động của DQN và Conservative Q-Learning</h3>
+              </div>
+              <span class="time-badge">0:35</span>
+            </div>
+            <div class="script-body">
+              <p>Trong học tăng cường, giá trị của một hành động được xác định dựa trên tổng lợi ích kỳ vọng mà hành động đó có thể mang lại trong tương lai.</p>
+              <p>Phương trình Bellman cho phép mô hình liên kết giá trị của quyết định hiện tại với phần thưởng và giá trị ước lượng tại trạng thái tiếp theo.</p>
+              <p>Tuy nhiên, khi quá trình học chỉ dựa trên dữ liệu lịch sử cố định, mô hình có thể đánh giá quá cao những hành động chưa được quan sát đầy đủ. Hiện tượng này được gọi là sai số ngoại suy.</p>
+              <p>Để hạn chế vấn đề trên, CQL bổ sung một thành phần bảo thủ vào hàm mất mát của mô hình.</p>
+              <p>Thành phần này tạo ra xu hướng giảm những ước lượng quá lạc quan đối với các hành động thiếu bằng chứng trong dữ liệu.</p>
+              <p>Trong thực nghiệm, em thiết lập thêm một phiên bản CQL với hệ số phạt bằng không, qua đó có thể đánh giá riêng ảnh hưởng của thành phần bảo thủ trong cùng điều kiện huấn luyện.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-9" data-slide-title="Slide 9. Các phương pháp đối chứng">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 09</span></div>
+                <h3 class="slide-title">Các phương pháp đối chứng</h3>
+              </div>
+              <span class="time-badge">0:20</span>
+            </div>
+            <div class="script-body">
+              <p>Để bảo đảm tính khách quan của nghiên cứu, em mở rộng phạm vi so sánh sang các phương pháp có nguyên lý ra quyết định khác nhau.</p>
+              <p>Trong đó, phương pháp dựa trên quy tắc khai thác quan hệ tiên quyết giữa các chủ đề kiến thức.</p>
+              <p>Phương pháp học bắt chước tái hiện hành vi lựa chọn bài tập từ dữ liệu lịch sử.</p>
+              <p>IQL là một phương pháp học tăng cường ngoại tuyến khác, được sử dụng nhằm đánh giá lợi thế tương đối của CQL.</p>
+              <p>Việc đối chứng này giúp xác định liệu sự phức tạp của mô hình có thực sự mang lại giá trị bổ sung về mặt giáo dục hay không.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-10" data-slide-title="Slide 10. Phương pháp xác định phần thưởng và đánh giá hiệu quả">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 10</span></div>
+                <h3 class="slide-title">Phương pháp xác định phần thưởng và đánh giá hiệu quả</h3>
+              </div>
+              <span class="time-badge">0:20</span>
+            </div>
+            <div class="script-body">
+              <p>Trong nghiên cứu này, em lựa chọn mức độ cải thiện kết quả kiểm tra làm tiêu chí đánh giá hiệu quả của một lộ trình học tập.</p>
+              <p>Phần thưởng được xác định thông qua sự chênh lệch giữa kết quả kiểm tra sau và trước quá trình luyện tập.</p>
+              <p>Ví dụ, nếu kết quả của sinh viên tăng từ 60% lên 75%, mức tiến bộ được ghi nhận là 15 điểm phần trăm.</p>
+              <p>Để đánh giá độ ổn định của kết quả, em sử dụng phương pháp so sánh theo cặp và xác định khoảng tin cậy 95% cho chênh lệch giữa các chính sách.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-11" data-slide-title="Slide 11. Quy trình hoạt động của mô hình học tăng cường">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 11</span></div>
+                <h3 class="slide-title">Quy trình hoạt động của mô hình học tăng cường</h3>
+              </div>
+              <span class="time-badge">0:30</span>
+            </div>
+            <div class="script-body">
+              <p>Tại mỗi thời điểm, mô hình tiếp nhận trạng thái hiện tại của người học và lựa chọn một hành động tương ứng với chủ đề cùng mức độ khó của bài tập.</p>
+              <p>Môi trường mô phỏng tiếp nhận hành động này, tạo ra kết quả thực hiện và cập nhật năng lực của người học giả lập.</p>
+              <p>Một đặc điểm quan trọng của nghiên cứu là trong vòng thực nghiệm đầu tiên, phần thưởng chỉ được xác định khi kết thúc chuỗi 20 lượt học.</p>
+              <p>Thông qua phương trình Bellman, tín hiệu về kết quả cuối chuỗi có thể được truyền dần về những quyết định trước đó trong quá trình huấn luyện.</p>
+              <p>Cơ chế này cho phép mô hình học được giá trị dài hạn của những bài tập nền tảng, kể cả khi chúng chưa tạo ra phần thưởng tại thời điểm thực hiện.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN IV -->
+        <section class="part-section" id="part-4" data-part="PHẦN IV. THIẾT KẾ THỰC NGHIỆM VÀ ĐÓNG GÓP KHOA HỌC">
+          <div class="part-banner">
+            <span class="part-roman">IV</span>
+            <h2>Thiết kế thực nghiệm và đóng góp khoa học</h2>
+          </div>
+
+          <article class="slide-card is-priority" id="slide-12" data-slide-title="Slide 12. Tính mới và đóng góp khoa học của đề tài">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">SLIDE 12</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Tính mới và đóng góp khoa học của đề tài</h3>
+              </div>
+              <span class="time-badge">0:35</span>
+            </div>
+            <div class="script-body">
+              <p>Đóng góp khoa học của đề tài tập trung vào việc làm rõ những điều kiện mà học tăng cường ngoại tuyến có thể mang lại lợi ích trong bài toán sắp xếp bài tập lập trình.</p>
+              <p>Các nghiên cứu về CQL đã chỉ ra khả năng hạn chế hiện tượng đánh giá quá cao giá trị hành động. Tuy nhiên, mức độ chuyển hóa lợi ích này thành sự tiến bộ của người học vẫn cần được kiểm chứng trong từng môi trường giáo dục cụ thể.</p>
+              <p>Để giải quyết vấn đề đó, em xây dựng thực nghiệm đối chứng với cùng cấu hình huấn luyện và chỉ thay đổi thành phần phạt của CQL.</p>
+              <p>Kết quả cho thấy, trong điều kiện C2, việc bổ sung thành phần phạt giúp mức tiến bộ trung bình tăng thêm 3,73 điểm phần trăm tại môi trường A và 3,59 điểm phần trăm tại môi trường B.</p>
+              <p>Kết quả này cung cấp bằng chứng thực nghiệm về vai trò của thành phần bảo thủ trong điều kiện dữ liệu có độ bao phủ hạn chế.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="slide-13" data-slide-title="Slide 13. Thiết kế môi trường mô phỏng và dữ liệu thực nghiệm">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">SLIDE 13</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Thiết kế môi trường mô phỏng và dữ liệu thực nghiệm</h3>
+              </div>
+              <span class="time-badge">0:35</span>
+            </div>
+            <div class="script-body">
+              <p>Một trong những thách thức của nghiên cứu ứng dụng trí tuệ nhân tạo trong giáo dục là kết quả thực nghiệm có thể phụ thuộc vào những giả định về quá trình tiếp thu kiến thức.</p>
+              <p>Để hạn chế sự phụ thuộc này, em tiến hành đánh giá trên bốn môi trường mô phỏng với các cơ chế cập nhật năng lực khác nhau, bao gồm quan hệ tiên quyết, chuyển giao kiến thức và sự phụ thuộc giữa các nhóm kỹ năng.</p>
+              <p>Trong hai môi trường đầu tiên, mỗi điều kiện thực nghiệm gồm 50.000 lượt chuyển trạng thái và được đánh giá trên 500 hồ sơ người học mới của từng môi trường.</p>
+              <p>Bên cạnh đó, em sử dụng bộ dữ liệu thực tế ACcoding để phân tích hành vi lựa chọn bài tập.</p>
+              <p>Sau quá trình làm sạch, chuẩn hóa và phân chia theo người học, bộ dữ liệu thu được 48.763 chuỗi học tập, tương ứng với hơn 975 nghìn lượt chuyển trạng thái.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="slide-14" data-slide-title="Slide 14. Phân tích và thảo luận kết quả thực nghiệm">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">SLIDE 14</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Phân tích và thảo luận kết quả thực nghiệm</h3>
+              </div>
+              <span class="time-badge">0:45</span>
+            </div>
+            <div class="script-body">
+              <p>Kết quả thực nghiệm cho thấy hiệu quả của CQL có sự khác biệt đáng kể giữa các điều kiện đánh giá.</p>
+              <p>Trong vòng thực nghiệm đầu tiên, khi dữ liệu huấn luyện chỉ bao phủ 19 trên tổng số 40 hành động, CQL đạt mức cải thiện cao hơn DQN trung bình 3,086 điểm phần trăm.</p>
+              <p>Khoảng tin cậy 95% của chênh lệch nằm trong khoảng từ 2,418 đến 3,754 điểm phần trăm, vượt ngưỡng ý nghĩa thực tiễn hai điểm phần trăm mà nghiên cứu đặt ra.</p>
+              <p>Trong vòng thực nghiệm xác nhận, sử dụng phương pháp đo mức tiến bộ kỳ vọng, CQL tiếp tục đạt kết quả cao hơn DQN với chênh lệch trung bình 0,675 điểm phần trăm.</p>
+              <p>Mặc dù chênh lệch này có ý nghĩa thống kê, mức cải thiện vẫn thấp hơn ngưỡng ý nghĩa thực tiễn.</p>
+              <p>Đáng chú ý, phương pháp dựa trên quy tắc tiên quyết vẫn đạt kết quả cao hơn CQL tại hai môi trường đầu tiên.</p>
+              <p>Điều này cho thấy tri thức sư phạm và quan hệ giữa các chủ đề kiến thức vẫn giữ vai trò quan trọng trong quá trình cá nhân hóa học tập.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="slide-15" data-slide-title="Slide 15. Đánh giá khả năng ứng dụng và mức độ hoàn thiện hệ thống">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">SLIDE 15</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Đánh giá khả năng ứng dụng và mức độ hoàn thiện hệ thống</h3>
+              </div>
+              <span class="time-badge">0:25</span>
+            </div>
+            <div class="script-body">
+              <p>Đối với khả năng dự báo kết quả học tập, chỉ số Familiarity đạt độ chính xác 79,72% trên dữ liệu của các tài khoản mô phỏng.</p>
+              <p>Tuy nhiên, phương pháp cơ sở luôn dự đoán lượt nộp thành công đạt độ chính xác 79,81%.</p>
+              <p>Kết quả này cho thấy tỷ lệ thành công trong quá khứ chưa đủ khả năng phân biệt những sinh viên có nguy cơ gặp khó khăn trong lần thực hiện tiếp theo.</p>
+              <p>Về mức độ hoàn thiện hệ thống, 74 kiểm thử tự động được thực thi đều đạt yêu cầu. Trong 20 tình huống sử dụng được đánh giá, có 9 tình huống đạt, 10 tình huống chưa đủ bằng chứng xác nhận và một tình huống còn tồn tại lỗi.</p>
+              <p>Đây là cơ sở để em xác định phạm vi ứng dụng hiện tại và những nội dung cần tiếp tục hoàn thiện.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN V -->
+        <section class="part-section" id="part-5" data-part="PHẦN V. ỨNG DỤNG TRÍ TUỆ NHÂN TẠO TRONG HỖ TRỢ HỌC TẬP">
+          <div class="part-banner">
+            <span class="part-roman">V</span>
+            <h2>Ứng dụng trí tuệ nhân tạo trong hỗ trợ học tập</h2>
+          </div>
+
+          <article class="slide-card" id="slide-16" data-slide-title="Slide 16. Ứng dụng Retrieval-Augmented Generation">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 16</span></div>
+                <h3 class="slide-title">Ứng dụng Retrieval-Augmented Generation</h3>
+              </div>
+              <span class="time-badge">0:30</span>
+            </div>
+            <div class="script-body">
+              <p>Bên cạnh bài toán lựa chọn nội dung học tập, đề tài còn hướng đến việc hỗ trợ sinh viên giải quyết những khó khăn trong quá trình tiếp thu kiến thức.</p>
+              <p>Để thực hiện mục tiêu này, em ứng dụng kỹ thuật sinh nội dung tăng cường truy xuất, hay RAG.</p>
+              <p>Trong giai đoạn chuẩn bị dữ liệu, học liệu được phân đoạn và biểu diễn dưới dạng các vectơ ngữ nghĩa.</p>
+              <p>Khi sinh viên đặt câu hỏi, hệ thống sử dụng độ tương đồng Cosine để xác định tối đa ba đoạn học liệu có liên quan nhất.</p>
+              <p>Những nội dung này được cung cấp cho mô hình ngôn ngữ lớn làm cơ sở hình thành câu trả lời.</p>
+              <p>Cách tiếp cận này giúp phản hồi có thêm căn cứ từ nội dung khóa học và hỗ trợ sinh viên hiểu rõ nguyên nhân của những vấn đề gặp phải trong quá trình thực hành.</p>
+              <p>Sau đây, em xin kính mời quý thầy cô theo dõi phần minh họa hoạt động của hệ thống LearnSmart AI.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN VI -->
+        <section class="part-section" id="part-6" data-part="PHẦN VI. MINH HỌA HỆ THỐNG">
+          <div class="part-banner">
+            <span class="part-roman">VI</span>
+            <h2>Minh họa hệ thống</h2>
+          </div>
+
+          <article class="slide-card" id="slide-17" data-slide-title="Slide 17. Demo LearnSmart AI">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 17</span></div>
+                <h3 class="slide-title">Demo LearnSmart AI</h3>
+              </div>
+              <span class="time-badge">2:00</span>
+            </div>
+
+            <p class="demo-note">
+              Trong phần này, nên trình bày theo một tình huống học tập hoàn chỉnh để Hội đồng quan sát được sự liên kết giữa các chức năng.
+            </p>
+
+            <div class="demo-timeline">
+              <div class="demo-stage" data-step="1">
+                <h4>Giai đoạn 1. Phân tích năng lực và đề xuất lộ trình</h4>
+                <div class="demo-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Thao tác: Mở giao diện lộ trình học tập của sinh viên.</span>
+                </div>
+                <div class="script-body">
+                  <p>Kính thưa Hội đồng, đây là giao diện lộ trình học tập cá nhân hóa của một sinh viên trên hệ thống LearnSmart AI.</p>
+                  <p>Dựa trên lịch sử thực hành, hệ thống tổng hợp mức độ quen thuộc của sinh viên đối với từng nhóm kiến thức.</p>
+                  <p>Có thể quan sát thấy sự khác biệt giữa các chủ đề mà sinh viên đã thực hiện thành công và những chủ đề còn gặp nhiều khó khăn.</p>
+                  <p>Từ kết quả phân tích này, hệ thống xác định nội dung cần được ưu tiên củng cố và đề xuất bài tập tương ứng với tình trạng học tập hiện tại.</p>
+                </div>
+              </div>
+
+              <div class="demo-stage" data-step="2">
+                <h4>Giai đoạn 2. Thực hành và đánh giá kết quả</h4>
+                <div class="demo-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Thao tác: Truy cập bài tập được đề xuất, nhập lời giải có lỗi và thực hiện nộp bài.</span>
+                </div>
+                <div class="script-body">
+                  <p>Sau khi tiếp nhận bài tập được đề xuất, sinh viên tiến hành xây dựng và nộp lời giải.</p>
+                  <p>Trong tình huống này, em sử dụng một lời giải có lỗi truy cập phần tử vượt quá giới hạn của mảng.</p>
+                  <p>Hệ thống thực hiện quá trình biên dịch, đánh giá lời giải thông qua các trường hợp kiểm thử và trả về kết quả tương ứng.</p>
+                  <p>Kết quả của lượt thực hiện này đồng thời được ghi nhận vào lịch sử học tập, tạo cơ sở cho những lần đánh giá năng lực tiếp theo.</p>
+                </div>
+              </div>
+
+              <div class="demo-stage" data-step="3">
+                <h4>Giai đoạn 3. Hỗ trợ giải thích kiến thức thông qua RAG</h4>
+                <div class="demo-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Thao tác: Mở trợ lý AI, lựa chọn khóa học và đặt câu hỏi.</span>
+                </div>
+                <div class="script-body">
+                  <p>Khi gặp khó khăn trong quá trình thực hành, sinh viên có thể sử dụng trợ lý học tập để tìm hiểu nguyên nhân.</p>
+                  <p>Trong ví dụ này, em đặt câu hỏi về việc tại sao một mảng gồm năm phần tử lại phát sinh lỗi khi truy cập chỉ số thứ năm.</p>
+                  <p>Hệ thống tiến hành truy xuất những nội dung liên quan đến cấu trúc mảng và quy tắc đánh chỉ số trong học liệu.</p>
+                  <p>Dựa trên ngữ cảnh thu được, trợ lý giải thích rằng đối với mảng có năm phần tử và bắt đầu đánh số từ không, chỉ số hợp lệ cuối cùng là bốn.</p>
+                  <p>Thông qua đó, sinh viên có thể nhận diện sai sót và chủ động điều chỉnh lời giải của mình.</p>
+                </div>
+              </div>
+
+              <div class="demo-stage" data-step="4">
+                <h4>Giai đoạn 4. Cập nhật kết quả và tiếp tục lộ trình</h4>
+                <div class="demo-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span>Thao tác: Sửa lời giải, nộp lại bài và quay về giao diện lộ trình.</span>
+                </div>
+                <div class="script-body">
+                  <p>Sau khi điều chỉnh lời giải, sinh viên thực hiện nộp bài lần thứ hai.</p>
+                  <p>Kết quả mới được ghi nhận vào lịch sử thực hành và sử dụng để cập nhật các chỉ số đánh giá theo chủ đề.</p>
+                  <p>Như vậy, hệ thống đã hình thành một chu trình học tập liên tục, bao gồm đánh giá năng lực, đề xuất nội dung, thực hành, hỗ trợ kiến thức và cập nhật kết quả.</p>
+                  <p>Trong phiên bản hiện tại, chức năng đề xuất trực tiếp sử dụng phương pháp dựa trên quy tắc. Mô hình CQL được nghiên cứu và kiểm chứng độc lập trong môi trường ngoại tuyến trước khi xem xét tích hợp vào hệ thống thực tế.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN VII -->
+        <section class="part-section" id="part-7" data-part="PHẦN VII. KẾT LUẬN VÀ GIÁ TRỊ NGHIÊN CỨU">
+          <div class="part-banner">
+            <span class="part-roman">VII</span>
+            <h2>Kết luận và giá trị nghiên cứu</h2>
+          </div>
+
+          <article class="slide-card" id="slide-18" data-slide-title="Slide 18. Kết luận và hướng phát triển">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 18</span></div>
+                <h3 class="slide-title">Kết luận và hướng phát triển</h3>
+              </div>
+              <span class="time-badge">0:35</span>
+            </div>
+            <div class="script-body">
+              <p>Qua quá trình thực hiện đề tài, em đã xây dựng được hệ thống LearnSmart AI với khả năng kết nối các hoạt động quản lý học tập, thực hành lập trình, chấm bài tự động và hỗ trợ kiến thức bằng trí tuệ nhân tạo.</p>
+              <p>Về phương diện khoa học, nghiên cứu đã cung cấp bằng chứng thực nghiệm cho thấy thành phần bảo thủ trong CQL có thể cải thiện hiệu quả lựa chọn bài tập trong những điều kiện dữ liệu nhất định.</p>
+              <p>Tuy nhiên, kết quả cũng cho thấy một phương pháp học máy phức tạp chưa chắc mang lại hiệu quả cao hơn một quy tắc sư phạm được xây dựng phù hợp.</p>
+              <p>Từ nhận định này, hướng phát triển tiếp theo của em là kết hợp tri thức tiên quyết với khả năng tối ưu hóa dài hạn của CQL.</p>
+              <p>Trong đó, điều kiện tiên quyết xác định phạm vi kiến thức phù hợp với người học, còn CQL thực hiện xếp hạng và lựa chọn hành động trong phạm vi đó.</p>
+              <p>Giải pháp này cần được tiếp tục kiểm chứng trên dữ liệu và môi trường học tập thực tế.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-19" data-slide-title="Slide 19. Công bố khoa học">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 19</span></div>
+                <h3 class="slide-title">Công bố khoa học</h3>
+              </div>
+              <span class="time-badge">0:15</span>
+            </div>
+            <div class="script-body">
+              <p>Một trong những kết quả khoa học của đề tài là công trình nghiên cứu về ứng dụng học tăng cường ngoại tuyến bảo thủ trong sắp xếp bài tập lập trình, được đánh giá trên bốn môi trường mô phỏng và nhật ký học tập thực tế.</p>
+              <p>Công trình đã được Hội đồng chương trình của Hội nghị quốc tế TAIMMA 2027 chấp nhận trình bày và xuất bản, với mã bài báo 520.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="slide-20" data-slide-title="Slide 20. Lời cảm ơn">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">SLIDE 20</span></div>
+                <h3 class="slide-title">Lời cảm ơn</h3>
+              </div>
+              <span class="time-badge">0:10</span>
+            </div>
+            <div class="script-body">
+              <p>Kính thưa Hội đồng, thông qua đề tài này, em mong muốn đóng góp thêm một cơ sở thực nghiệm cho việc ứng dụng trí tuệ nhân tạo vào cá nhân hóa giáo dục lập trình.</p>
+              <p>Phần trình bày của em xin được kết thúc tại đây.</p>
+              <p>Em xin trân trọng cảm ơn quý thầy cô đã dành thời gian theo dõi và kính mong nhận được những ý kiến đóng góp của Hội đồng để tiếp tục hoàn thiện đề tài.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- GHI CHÚ KHI BẢO VỆ -->
+        <section class="part-section" id="defense-notes" data-part="GHI CHÚ KHI BẢO VỆ">
+          <div class="part-banner">
+            <span class="part-roman">★</span>
+            <h2>Luận điểm khoa học &amp; Ghi chú</h2>
+          </div>
+
+          <div class="table-card">
+            <h3 id="arg-table-title">Những luận điểm khoa học cần nhấn mạnh khi bảo vệ</h3>
+            <p class="table-intro">
+              Trong suốt bài thuyết trình, bạn nên tập trung làm nổi bật năm luận điểm sau để Hội đồng nhận thấy chiều sâu nghiên cứu của đồ án.
+            </p>
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="arg-table-title">
+              <table class="table-stackable">
+                <thead>
+                  <tr>
+                    <th>Luận điểm</th>
+                    <th>Giá trị khoa học</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>Học tập là quá trình ra quyết định tuần tự</th>
+                    <td data-col="Giá trị khoa học">Một bài tập có thể ảnh hưởng đến khả năng tiếp thu những bài tập trong tương lai.</td>
+                  </tr>
+                  <tr>
+                    <th>Dữ liệu lịch sử có độ bao phủ hạn chế</th>
+                    <td data-col="Giá trị khoa học">Tạo cơ sở khoa học cho việc lựa chọn học tăng cường ngoại tuyến và CQL.</td>
+                  </tr>
+                  <tr>
+                    <th>Đối chứng thành phần phạt</th>
+                    <td data-col="Giá trị khoa học">Cho phép xác định đóng góp riêng của cơ chế bảo thủ trong CQL.</td>
+                  </tr>
+                  <tr>
+                    <th>Kiểm chứng trên nhiều môi trường</th>
+                    <td data-col="Giá trị khoa học">Hạn chế việc kết luận dựa trên một giả định mô phỏng duy nhất.</td>
+                  </tr>
+                  <tr>
+                    <th>Phân biệt ý nghĩa thống kê và ý nghĩa thực tiễn</th>
+                    <td data-col="Giá trị khoa học">Làm rõ mức độ cải thiện có đủ lớn để cân nhắc triển khai trong giáo dục hay không.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="callout callout-key" id="key-conclusion">
+            <div class="callout-label">Điểm nhấn kết luận</div>
+            <h3>Câu kết luận khoa học quan trọng nhất của toàn bộ đề tài</h3>
+            <p class="callout-hint">Bạn nên nhấn giọng và trình bày chậm khi nói đến đoạn này:</p>
+            <blockquote>
+              Giá trị khoa học của nghiên cứu nằm ở việc xác định những điều kiện mà học tăng cường ngoại tuyến bảo thủ có thể mang lại lợi ích cho quá trình cá nhân hóa học tập. Kết quả thực nghiệm cho thấy thành phần bảo thủ có vai trò tích cực trong điều kiện dữ liệu hạn chế, đồng thời khẳng định tầm quan trọng của tri thức sư phạm trong việc xây dựng chính sách đề xuất. Đây là cơ sở để tiếp tục nghiên cứu các phương pháp kết hợp giữa mô hình học máy và cấu trúc kiến thức trong giáo dục.
+            </blockquote>
+          </div>
+
+          <div class="callout callout-note" id="timing-note">
+            <div class="callout-label">Lưu ý về thời gian</div>
+            <p>
+              Bản trên là bài đọc đầy đủ để bạn tham khảo và luyện tập chuyên sâu. Nếu đọc nguyên văn với tốc độ trang trọng, có thể vượt quá 10 phút. Khi bảo vệ chính thức, nên rút gọn phần định nghĩa thuật toán và dành nhiều thời gian hơn cho slide 12–15, vì đây là phần thể hiện rõ nhất năng lực nghiên cứu khoa học của bạn.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: CHUYÊN SÂU RL, CQL VÀ RAG ==================== -->
+    <div id="panel-deep" role="tabpanel" aria-labelledby="tab-deep" hidden="until-found">
+      <div class="panel-inner">
+        <section class="hero" aria-labelledby="doc-title-2">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>Tài liệu chuyên sâu &amp; Trả lời phản biện</span>
+          </div>
+          <h1 id="doc-title-2">Trình bày chuyên sâu về RL, CQL và RAG</h1>
+          <p class="hero-topic">
+            Nội dung được tổng hợp và đối chiếu với báo cáo tốt nghiệp LearnSmart AI và bài báo khoa học <em>Conservative Offline Reinforcement Learning for Programming Exercise Sequencing: A Multi-Simulator Evaluation with Held-Out Behavioural Evidence</em>. Phục vụ bảo vệ đồ án, giải thích bản chất toán học, cơ chế hoạt động, ý nghĩa tham số, ứng dụng thực tế và trả lời phản biện của Hội đồng.
+          </p>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="Phân biệt bốn thành phần xuyên suốt đề tài">
+            <table class="table-stackable">
+              <thead>
+                <tr>
+                  <th>Thành phần</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái trong đề tài</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Rule-based</th>
+                  <td data-col="Vai trò">Đề xuất bài tập dựa trên lịch sử và quy tắc</td>
+                  <td data-col="Trạng thái">Đã triển khai trên hệ thống</td>
+                </tr>
+                <tr>
+                  <th>Offline RL – CQL</th>
+                  <td data-col="Vai trò">Nghiên cứu tối ưu hóa trình tự lựa chọn bài tập</td>
+                  <td data-col="Trạng thái">Đã huấn luyện và thực nghiệm ngoại tuyến</td>
+                </tr>
+                <tr>
+                  <th>RAG</th>
+                  <td data-col="Vai trò">Hỗ trợ giải thích kiến thức dựa trên học liệu</td>
+                  <td data-col="Trạng thái">Đã tích hợp vào hệ thống</td>
+                </tr>
+                <tr>
+                  <th>CQL kết hợp tiên quyết</th>
+                  <td data-col="Vai trò">Kết hợp tối ưu dài hạn với ràng buộc sư phạm</td>
+                  <td data-col="Trạng thái">Hướng phát triển đề xuất</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <nav class="chapter-strip" aria-label="Chuyển nhanh chuyên sâu">
+          <a class="chapter-chip" href="#deep-p1">I. RL &amp; MDP</a>
+          <a class="chapter-chip" href="#deep-p2">II. CQL</a>
+          <a class="chapter-chip" href="#deep-p3">III. Mô phỏng</a>
+          <a class="chapter-chip" href="#deep-p4">IV. Đối chứng</a>
+          <a class="chapter-chip" href="#deep-p5">V. Thực nghiệm</a>
+          <a class="chapter-chip" href="#deep-p6">VI. RAG</a>
+          <a class="chapter-chip" href="#deep-p7">VII. Phối hợp</a>
+          <a class="chapter-chip" href="#deep-p8">VIII. Bài đọc &amp; Số liệu</a>
+        </nav>
+
+        <!-- PHẦN I: RL -->
+        <section class="part-section" id="deep-p1" data-part="PHẦN I. HỌC TĂNG CƯỜNG – REINFORCEMENT LEARNING">
+          <div class="part-banner">
+            <span class="part-roman">I</span>
+            <h2>Học tăng cường – Reinforcement Learning</h2>
+          </div>
+
+          <article class="slide-card" id="deep-1" data-slide-title="1. Bản chất của học tăng cường">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 01</span></div>
+                <h3 class="slide-title">Bản chất của học tăng cường</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Học tăng cường là một phương pháp học máy trong đó tác tử học cách đưa ra quyết định thông qua việc quan sát trạng thái, thực hiện hành động và tiếp nhận phần thưởng từ môi trường.</p>
+              <p>Mục tiêu của học tăng cường là tìm ra một chính sách lựa chọn hành động nhằm tối đa hóa tổng phần thưởng tích lũy trong tương lai.</p>
+              <p>Trong lĩnh vực giáo dục, việc lựa chọn bài tập có thể được xem là một bài toán ra quyết định tuần tự. Mỗi bài tập được lựa chọn có khả năng làm thay đổi năng lực hiện tại của người học và ảnh hưởng đến khả năng tiếp thu những kiến thức tiếp theo.</p>
+              <p>Ví dụ, một sinh viên chưa thành thạo về mảng có thể gặp khó khăn khi tiếp cận thuật toán sắp xếp, tìm kiếm hoặc quy hoạch động. Vì vậy, một quyết định giao bài hợp lý cần xem xét cả kết quả hiện tại và lợi ích học tập dài hạn.</p>
+
+              <h4>Tại sao đề tài lựa chọn RL?</h4>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="So sánh mục tiêu các phương pháp học máy">
+                <table class="table-stackable">
+                  <thead>
+                    <tr><th>Phương pháp</th><th>Mục tiêu</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Học có giám sát</th><td data-col="Mục tiêu">Dự đoán sinh viên có khả năng làm đúng bài tập hay không</td></tr>
+                    <tr><th>Học không giám sát</th><td data-col="Mục tiêu">Phân nhóm sinh viên theo đặc điểm học tập</td></tr>
+                    <tr><th>Hệ thống dựa trên quy tắc</th><td data-col="Mục tiêu">Lựa chọn bài theo các điều kiện được thiết lập trước</td></tr>
+                    <tr><th>Học tăng cường</th><td data-col="Mục tiêu">Tìm trình tự bài tập có khả năng tối ưu hóa sự tiến bộ dài hạn</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Điểm phù hợp của RL với LearnSmart AI là khả năng mô hình hóa mối quan hệ giữa quyết định giao bài hiện tại và kết quả học tập trong tương lai.</p>
+
+              <div class="mini-box is-speech">
+                <div class="mini-box-title">Lời trình bày trước Hội đồng</div>
+                <p>Trong nghiên cứu này, em tiếp cận quá trình học tập như một chuỗi các quyết định có sự phụ thuộc theo thời gian. Mỗi bài tập được lựa chọn có khả năng làm thay đổi trạng thái kiến thức của sinh viên và ảnh hưởng đến hiệu quả tiếp thu những nội dung tiếp theo.</p>
+                <p>Vì vậy, em lựa chọn học tăng cường làm nền tảng nghiên cứu nhằm tối ưu hóa lợi ích học tập tích lũy sau toàn bộ quá trình luyện tập.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-2" data-slide-title="2. Tại sao lựa chọn Offline RL?">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 02</span></div>
+                <h3 class="slide-title">Tại sao lựa chọn Offline RL?</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Học tăng cường được chia thành hai hướng tiếp cận phổ biến là Online RL và Offline RL.</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="So sánh Online RL và Offline RL">
+                <table>
+                  <thead>
+                    <tr><th>Tiêu chí</th><th>Online RL</th><th>Offline RL</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Dữ liệu</th><td>Thu thập thông qua tương tác trong quá trình học</td><td>Sử dụng tập dữ liệu đã thu thập</td></tr>
+                    <tr><th>Huấn luyện</th><td>Liên tục tương tác với môi trường</td><td>Huấn luyện trên nhật ký cố định</td></tr>
+                    <tr><th>Khám phá hành động</th><td>Có thể thử nghiệm hành động mới</td><td>Phụ thuộc vào độ bao phủ của dữ liệu</td></tr>
+                    <tr><th>Rủi ro trong giáo dục</th><td>Có thể giao những bài chưa phù hợp khi khám phá</td><td>Hạn chế nhu cầu thử nghiệm trực tiếp khi huấn luyện</td></tr>
+                    <tr><th>Hạn chế chính</th><td>Chi phí và rủi ro tương tác</td><td>Sai số ngoại suy và thiên lệch dữ liệu</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Trong lĩnh vực giáo dục, việc cho phép mô hình liên tục thử nghiệm những chính sách chưa được kiểm chứng trên sinh viên có thể ảnh hưởng đến quá trình tiếp thu kiến thức. Offline RL cho phép tận dụng dữ liệu lịch sử để nghiên cứu và đánh giá chính sách trước khi triển khai.</p>
+
+              <div class="flow-card">
+                <div class="flow-caption">Quy trình Offline RL trong nghiên cứu</div>
+                <div class="flow-stack">
+                  <div class="flow-node">Khởi tạo người học giả lập</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Chính sách thu thập dữ liệu</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Thực hiện chuỗi 20 bài tập</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Ghi nhận trạng thái và kết quả</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-accent">Tập dữ liệu ngoại tuyến cố định</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-branch">
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Nhánh chính</span>
+                      <div class="flow-node is-accent">Huấn luyện CQL</div>
+                    </div>
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Đối chứng</span>
+                      <div class="flow-node">Huấn luyện các phương pháp đối chứng</div>
+                    </div>
+                  </div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Đánh giá trên hồ sơ mới</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-teal">So sánh mức độ tiến bộ</div>
+                </div>
+              </div>
+
+              <h4>Lợi ích</h4>
+              <ul>
+                <li>Tận dụng lịch sử học tập đã có.</li>
+                <li>Cho phép so sánh nhiều thuật toán trong điều kiện kiểm soát.</li>
+                <li>Hạn chế nhu cầu thử nghiệm trực tiếp trên sinh viên khi huấn luyện.</li>
+                <li>Hỗ trợ khả năng tái lập thực nghiệm.</li>
+                <li>Cho phép nghiên cứu ảnh hưởng của phân bố dữ liệu đối với chất lượng đề xuất.</li>
+              </ul>
+
+              <div class="mini-box is-warn">
+                <div class="mini-box-title">Hạn chế</div>
+                <p>Nếu dữ liệu lịch sử không chứa đủ thông tin về một hành động, mô hình có thể đưa ra dự đoán thiếu chính xác đối với hành động đó. Đây là nguyên nhân đề tài lựa chọn nghiên cứu CQL.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-3" data-slide-title="3. Mô hình hóa bài toán bằng quá trình quyết định Markov">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 03</span></div>
+                <h3 class="slide-title">Mô hình hóa bài toán bằng quá trình quyết định Markov</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Trong nghiên cứu, bài toán lựa chọn bài tập được mô hình hóa dựa trên quá trình quyết định Markov, gọi tắt là MDP.</p>
+              <div class="math-box">\[ \boxed{\mathcal{M}=(S,A,P,R,\gamma)} \]</div>
+
+              <h4>3.1. Ý nghĩa các thành phần</h4>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ý nghĩa các thành phần MDP">
+                <table>
+                  <thead>
+                    <tr><th>Ký hiệu</th><th>Tên gọi</th><th>Ý nghĩa trong LearnSmart AI</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>\(S\)</th><td>State Space</td><td>Không gian trạng thái người học</td></tr>
+                    <tr><th>\(A\)</th><td>Action Space</td><td>Tập hợp các lựa chọn chủ đề và độ khó</td></tr>
+                    <tr><th>\(P\)</th><td>Transition Function</td><td>Quy luật chuyển đổi trạng thái</td></tr>
+                    <tr><th>\(R\)</th><td>Reward Function</td><td>Hàm phần thưởng đánh giá hiệu quả</td></tr>
+                    <tr><th>\(\gamma\)</th><td>Discount Factor</td><td>Hệ số chiết khấu lợi ích tương lai</td></tr>
+                    <tr><th>\(\pi\)</th><td>Policy</td><td>Chính sách lựa chọn bài tập</td></tr>
+                    <tr><th>\(Q\)</th><td>Action-Value Function</td><td>Giá trị lợi ích dài hạn của một hành động</td></tr>
+                    <tr><th>\(t\)</th><td>Time Step</td><td>Lượt học hiện tại</td></tr>
+                    <tr><th>\(T\)</th><td>Horizon</td><td>Độ dài chuỗi học tập</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>3.2. Sơ đồ hoạt động</h4>
+              <div class="flow-card">
+                <div class="flow-caption">Vòng lặp tương tác MDP trong mô phỏng</div>
+                <div class="flow-stack">
+                  <div class="flow-node is-accent">Trạng thái sinh viên \(s\)</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Tác tử RL → Đánh giá giá trị \(Q\) → Lựa chọn hành động \(a\)</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Môi trường học tập giả lập → Kết quả đúng hoặc sai</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Cập nhật năng lực → Trạng thái tiếp theo \(s'\) &amp; Phần thưởng \(r\)</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-decision">Đủ 20 lượt?</div>
+                  <div class="flow-branch">
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Chưa</span>
+                      <div class="flow-node">Ghi nhận trải nghiệm (quay lại trạng thái \(s\))</div>
+                    </div>
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Đủ</span>
+                      <div class="flow-node is-teal">Đánh giá mức tiến bộ</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p>Lưu ý rằng môi trường mô phỏng quản lý năng lực ẩn của người học. Chính sách chỉ quan sát những đặc trưng được xây dựng từ lịch sử học tập. Đây là một giả định quan trọng vì trong thực tế, hệ thống không thể quan sát trực tiếp toàn bộ kiến thức bên trong của sinh viên.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-4" data-slide-title="4. State – Trạng thái người học">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 04</span></div>
+                <h3 class="slide-title">State – Trạng thái người học</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <h4>4.1. Công thức biểu diễn</h4>
+              <p>Theo mục 3.1 của bài báo, trạng thái người học được biểu diễn bằng một vectơ gồm 67 đặc trưng.</p>
+              <div class="math-box">\[ s_t=[x_1,x_2,\ldots,x_{67}] \]</div>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Cấu trúc 67 đặc trưng trạng thái">
+                <table>
+                  <thead>
+                    <tr><th>Nhóm đặc trưng</th><th>Số lượng</th><th>Ý nghĩa</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Số lượt luyện tập theo chủ đề</th><td>8</td><td>Phản ánh mức độ tiếp xúc với từng chủ đề</td></tr>
+                    <tr><th>Số lượt luyện tập theo độ khó</th><td>5</td><td>Phản ánh lịch sử tiếp cận từng mức khó</td></tr>
+                    <tr><th>Số lượt thực hiện từng hành động</th><td>40</td><td>Phản ánh tần suất lựa chọn chủ đề và độ khó</td></tr>
+                    <tr><th>Kết quả năm lượt gần nhất</th><td>5</td><td>Phản ánh tình hình thực hiện gần đây</td></tr>
+                    <tr><th>Vị trí hiện tại trong chuỗi</th><td>1</td><td>Phản ánh tiến độ học tập</td></tr>
+                    <tr><th>Mức làm chủ ước lượng</th><td>8</td><td>Phản ánh mức độ tiếp thu từng chủ đề</td></tr>
+                    <tr><th>Tổng cộng</th><td>67</td><td>Vectơ đầu vào cho mạng học sâu</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="math-box">\[ \boxed{8+5+40+5+1+8=67} \]</div>
+
+              <h4>4.2. Chuẩn hóa dữ liệu trạng thái</h4>
+              <p>Trong bài báo, các đặc trưng về số lượt thực hiện và vị trí hiện tại được chuẩn hóa theo độ dài chuỗi học.</p>
+              <div class="math-box">\[ \hat{x}=\frac{x}{20} \]</div>
+              <p>Ví dụ, sinh viên đã thực hiện 8 bài thuộc một chủ đề: \(\hat{x}=\frac{8}{20}=0,4\). Nếu sinh viên đã hoàn thành 12 lượt: \(\hat{t}=\frac{12}{20}=0,6\).</p>
+              <p><strong>Lợi ích của chuẩn hóa:</strong> đưa các đặc trưng về phạm vi giá trị có thể so sánh; hạn chế ảnh hưởng quá lớn của những đặc trưng có giá trị số cao; hỗ trợ quá trình tối ưu mạng nơ-ron ổn định hơn.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="deep-5" data-slide-title="5. Công thức đánh giá mức độ làm chủ kiến thức">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">MỤC 05</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Công thức đánh giá mức độ làm chủ kiến thức</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Đây là phần đặc biệt quan trọng vì báo cáo tốt nghiệp và bài báo có hai cách biểu diễn mức độ làm chủ phục vụ hai mục đích khác nhau.</p>
+
+              <h4>5.1. Công thức Familiarity trong hệ thống LearnSmart AI</h4>
+              <p>Theo mục 2.2 của báo cáo tốt nghiệp (khi chưa có lượt thực hiện thì \(F(c)=0\)):</p>
+              <div class="math-box">\[ \boxed{ F(c)=\frac{N_{accepted}(c)}{N_{attempts}(c)} } \]</div>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Tham số công thức Familiarity">
+                <table class="table-stackable">
+                  <thead><tr><th>Tham số</th><th>Ý nghĩa</th></tr></thead>
+                  <tbody>
+                    <tr><th>\(c\)</th><td data-col="Ý nghĩa">Chủ đề kiến thức</td></tr>
+                    <tr><th>\(F(c)\)</th><td data-col="Ý nghĩa">Mức độ quen thuộc của chủ đề</td></tr>
+                    <tr><th>\(N_{accepted}\)</th><td data-col="Ý nghĩa">Số lượt nộp bài thành công</td></tr>
+                    <tr><th>\(N_{attempts}\)</th><td data-col="Ý nghĩa">Tổng số lượt nộp bài</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ví dụ tính Familiarity">
+                <table>
+                  <thead><tr><th>Chủ đề</th><th>Số lượt đúng</th><th>Tổng lượt nộp</th><th>Familiarity</th></tr></thead>
+                  <tbody>
+                    <tr><th>Mảng</th><td>17</td><td>20</td><td>85%</td></tr>
+                    <tr><th>Chuỗi</th><td>8</td><td>10</td><td>80%</td></tr>
+                    <tr><th>Sắp xếp</th><td>2</td><td>10</td><td>20%</td></tr>
+                    <tr><th>Tìm kiếm</th><td>4</td><td>10</td><td>40%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Đối với chủ đề mảng: \(F(\text{Mảng})=\frac{17}{20}=0,85\). Nếu sinh viên tiếp tục làm đúng: \(F_{new}=\frac{18}{21}=85,71\%\). Nếu làm sai: \(F_{new}=\frac{17}{21}=80,95\%\).</p>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Các ngưỡng áp dụng của Familiarity">
+                <table class="table-stackable">
+                  <thead><tr><th>Ngưỡng</th><th>Ý nghĩa</th></tr></thead>
+                  <tbody>
+                    <tr><th>0,3</th><td data-col="Ý nghĩa">Ngưỡng phân loại dự báo thành công trong đánh giá RQ1</td></tr>
+                    <tr><th>0,7</th><td data-col="Ý nghĩa">Mức mô tả độ quen thuộc cao trên ứng dụng (không đồng nghĩa chắc chắn tự động chuyển chủ đề mới)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Hạn chế của Familiarity:</strong> Hai sinh viên đều có tỷ lệ đúng 80%, nhưng một sinh viên chỉ thực hiện bài dễ, sinh viên còn lại thường xuyên thực hiện bài khó. Chỉ số Familiarity chưa phản ánh đầy đủ sự khác biệt này.</p>
+
+              <h4>5.2. Công thức cập nhật Topic Belief trên ACcoding trong bài báo</h4>
+              <p>Trong mục 6.6 của bài báo, bạn sử dụng cơ chế cập nhật tuần tự đối với mức độ tin cậy về năng lực theo chủ đề (Topic Belief):</p>
+              <div class="math-box">\[ \boxed{ b_{t+1}=\operatorname{clip}\left[b_t+0,15(y_t-b_t),0,05,0,95\right] } \]</div>
+              <p>Có thể viết lại trước khi giới hạn: \(b_{t+1}=0,85b_t+0,15y_t\). Giá trị mới giữ lại 85% ước lượng trước đó và bổ sung trọng số 15% cho kết quả hiện tại.</p>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Tham số công thức Topic Belief">
+                <table>
+                  <thead><tr><th>Tham số</th><th>Giá trị</th><th>Ý nghĩa</th></tr></thead>
+                  <tbody>
+                    <tr><th>\(b_t\)</th><td>Thay đổi theo lịch sử</td><td>Mức làm chủ ước lượng hiện tại</td></tr>
+                    <tr><th>\(b_{t+1}\)</th><td>Sau cập nhật</td><td>Mức làm chủ ước lượng mới</td></tr>
+                    <tr><th>\(b_0\)</th><td>0,30</td><td>Giá trị khởi tạo</td></tr>
+                    <tr><th>\(y_t\)</th><td>0 hoặc 1</td><td>Kết quả lần nộp đầu tiên cho bài đang xét</td></tr>
+                    <tr><th>0,15</th><td>15%</td><td>Hệ số cập nhật</td></tr>
+                    <tr><th>0,05 / 0,95</th><td>5% / 95%</td><td>Giới hạn dưới / Giới hạn trên của hàm clip</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Ví dụ tính toán từ \(b_0=0,30\):</strong></p>
+              <ul>
+                <li>Lượt 1 (Đúng): \(b_1=0,30+0,15(1-0,30)=0,405\) (40,5%)</li>
+                <li>Lượt 2 (Đúng): \(b_2=0,405+0,15(1-0,405)=0,49425\) (49,43%)</li>
+                <li>Lượt 3 (Sai): \(b_3=0,49425+0,15(0-0,49425)=0,4201125\) (42,01%)</li>
+                <li>Lượt 4 (Đúng): \(b_4=0,4201125+0,15(1-0,4201125)\approx 0,5071\) (50,71%)</li>
+              </ul>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Tổng hợp quá trình cập nhật Topic Belief">
+                <table>
+                  <thead><tr><th>Lượt</th><th>Kết quả</th><th>Trước</th><th>Sau</th></tr></thead>
+                  <tbody>
+                    <tr><th>0</th><td>Khởi tạo</td><td>—</td><td>30,00%</td></tr>
+                    <tr><th>1</th><td>Đúng</td><td>30,00%</td><td>40,50%</td></tr>
+                    <tr><th>2</th><td>Đúng</td><td>40,50%</td><td>49,43%</td></tr>
+                    <tr><th>3</th><td>Sai</td><td>49,43%</td><td>42,01%</td></tr>
+                    <tr><th>4</th><td>Đúng</td><td>42,01%</td><td>50,71%</td></tr>
+                    <tr><th>5</th><td>Đúng</td><td>50,71%</td><td>58,10%</td></tr>
+                    <tr><th>6</th><td>Đúng</td><td>58,10%</td><td>64,39%</td></tr>
+                    <tr><th>7</th><td>Đúng</td><td>64,39%</td><td>69,73%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p><strong>Tại sao hệ số 0,15 không đồng nghĩa làm đúng tăng 15%?</strong> Vì \(\Delta b=0,15(1-b_t)\). Mức ước lượng càng cao thì một lần làm đúng càng tạo ra sự thay đổi nhỏ:</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Mức tăng theo năng lực hiện tại">
+                <table>
+                  <thead><tr><th>Năng lực hiện tại</th><th>Mức tăng khi đúng</th><th>Năng lực mới</th></tr></thead>
+                  <tbody>
+                    <tr><th>30%</th><td>10,5 điểm %</td><td>40,5%</td></tr>
+                    <tr><th>50%</th><td>7,5 điểm %</td><td>57,5%</td></tr>
+                    <tr><th>70%</th><td>4,5 điểm %</td><td>74,5%</td></tr>
+                    <tr><th>80%</th><td>3 điểm %</td><td>83%</td></tr>
+                    <tr><th>90%</th><td>1,5 điểm %</td><td>91,5%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mini-box is-warn">
+                <div class="mini-box-title">Lưu ý quan trọng</div>
+                <p>Hệ số 0,15 là tham số cập nhật được sử dụng trong nghiên cứu ACcoding (bài báo chưa cung cấp bằng chứng cho thấy đây là hệ số tối ưu về mặt giáo dục). Không sử dụng công thức này để khẳng định năng lực ẩn của cả bốn môi trường mô phỏng đều tăng theo cùng quy luật.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-6" data-slide-title="6. Action – Không gian hành động">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 06</span></div>
+                <h3 class="slide-title">Action – Không gian hành động</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Trong bài báo, mỗi hành động đại diện cho một tổ hợp gồm chủ đề và mức độ khó: \(a_t=(k,h)\).</p>
+              <div class="math-box">\[ \boxed{|A|=8\times5=40} \qquad \boxed{a=5k+h} \]</div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Tham số mã hóa hành động">
+                <table class="table-stackable">
+                  <thead><tr><th>Tham số</th><th>Ý nghĩa</th></tr></thead>
+                  <tbody>
+                    <tr><th>\(k\)</th><td data-col="Ý nghĩa">Chỉ số chủ đề từ 0 đến 7</td></tr>
+                    <tr><th>\(h\)</th><td data-col="Ý nghĩa">Chỉ số độ khó từ 0 đến 4</td></tr>
+                    <tr><th>5</th><td data-col="Ý nghĩa">Tổng số mức độ khó</td></tr>
+                    <tr><th>\(a\)</th><td data-col="Ý nghĩa">Mã hành động từ 0 đến 39</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Ví dụ: chủ đề có chỉ số \(k=2\) và mức khó \(h=3 \Rightarrow a=5\times2+3=13\) (chủ đề thứ ba, độ khó thứ tư).</p>
+
+              <div class="flow-card">
+                <div class="flow-caption">Kiến trúc mạng học sâu ước lượng giá trị Q</div>
+                <div class="flow-stack">
+                  <div class="flow-node is-accent">67 đặc trưng đầu vào</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Lớp ẩn thứ nhất – 128 nơ-ron + ReLU</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Lớp ẩn thứ hai – 128 nơ-ron + ReLU</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-teal">40 giá trị Q đầu ra → Chọn hành động Q cao nhất</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-7" data-slide-title="7. Reward – Hàm phần thưởng">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 07</span></div>
+                <h3 class="slide-title">Reward – Hàm phần thưởng</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <h4>7.1. Công thức trong nghiên cứu mô phỏng</h4>
+              <p>Theo phương trình (1) của bài báo:</p>
+              <div class="math-box">
+                \[ S_i=\frac{1}{20}\sum_{j=1}^{20}y_{ij} \qquad \boxed{G_i(\pi)=S_{i,post}(\pi)-S_{i,pre}} \]
+                \[ r_t=\begin{cases} 0 & t=0,\ldots,18\\ S_{post}-S_{pre} & t=19 \end{cases} \]
+              </div>
+              <p>Bài báo đánh chỉ số từ 0 nên bước 19 tương ứng lượt học thứ 20. Ví dụ: trước học 12/20 (60%), sau học 15/20 (75%) \(\Rightarrow G=\frac{15}{20}-\frac{12}{20}=0,15\), quy đổi sang điểm phần trăm là \(\boxed{G_{\mathrm{pp}}=100\times0,15=15}\).</p>
+
+              <h4>7.2. Tại sao không thưởng ngay khi làm đúng?</h4>
+              <p>Nếu mỗi lần làm đúng đều được thưởng, mô hình có thể ưu tiên giao những bài dễ để đạt tỷ lệ thành công cao. Việc sử dụng mức tăng điểm kiểm tra cuối chuỗi giúp định hướng chính sách theo sự tiến bộ sau quá trình luyện tập.</p>
+              <p>Riêng phân tích ACcoding sử dụng kết quả đúng hoặc sai ở từng bước làm phần thưởng huấn luyện vì dữ liệu này không có bài kiểm tra trước và sau tương ứng với thiết kế mô phỏng.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-8" data-slide-title="8. Hàm giá trị Q – Giá trị lợi ích dài hạn">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 08</span></div>
+                <h3 class="slide-title">Hàm giá trị Q – Giá trị lợi ích dài hạn</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">\[ \boxed{ Q^\pi(s_t,a_t)=\mathbb E_\pi\left[\sum_{k=0}^{T-t-1}\gamma^k r_{t+k}\mid s_t,a_t\right] } \]</div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ví dụ giá trị Q minh họa">
+                <table>
+                  <thead><tr><th>Hành động</th><th>Q giả định</th></tr></thead>
+                  <tbody>
+                    <tr><th>Lập trình cơ bản mức 1</th><td>0,032</td></tr>
+                    <tr><th>Lập trình cơ bản mức 3</th><td>0,057</td></tr>
+                    <tr><th>Cấu trúc dữ liệu mức 2 (Chọn)</th><td>0,086</td></tr>
+                    <tr><th>Thuật toán tham lam mức 2</th><td>0,072</td></tr>
+                    <tr><th>Quy hoạch động mức 4</th><td>0,041</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="math-box">\[ \boxed{a^*=\arg\max_{a\in A}Q(s,a)} \]</div>
+              <p>Giá trị Q cao biểu thị lợi ích dài hạn dự kiến cao theo mô hình. Đây không phải xác suất làm đúng và cũng không bảo đảm sinh viên sẽ tăng chính xác 8,6 điểm phần trăm sau một bài tập.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-9" data-slide-title="9. Phương trình Bellman">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 09</span></div>
+                <h3 class="slide-title">Phương trình Bellman</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Theo mục 3.2 của bài báo (trong một số slide, mục tiêu \(z\) được ký hiệu là \(y\)):</p>
+              <div class="math-box">\[ \boxed{z=r+\gamma(1-d)\max_b Q_{\bar{\theta}}(s',b)} \]</div>
+              <p><strong>9.2. Trạng thái hiện tại \(s\) nằm ở đâu?</strong> Xuất hiện trong phần dự đoán \(Q_\theta(s,a)\) khi ghép thành hàm sai số:</p>
+              <div class="math-box">\[ \boxed{ E=\left[Q_\theta(s,a)-\left(r+\gamma(1-d)\max_b Q_{\bar{\theta}}(s',b)\right)\right]^2 } \]</div>
+
+              <h4>9.3. Ví dụ về lan truyền phần thưởng (Bootstrap)</h4>
+              <p>Chuỗi 5 lượt với phần thưởng cuối \(r_5=0,15\) (các lượt 1–4 có \(r=0\)): ở lượt cuối \(z_5=0,15+1(1-1)\max Q=0,15\); ở lượt 4, \(z_4=0+1(1-0)\times0,15=0,15\).</p>
+
+              <div class="flow-card">
+                <div class="flow-caption">Cơ chế Bootstrap truyền tín hiệu ngược về các bước trước</div>
+                <div class="flow-stack">
+                  <div class="flow-node is-teal">Kết quả cuối chuỗi tăng 15 điểm phần trăm</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Lượt 5 nhận phần thưởng → Lượt 4 học từ giá trị trạng thái sau</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Lượt 3, Lượt 2 cập nhật giá trị</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-accent">Lượt 1 học được lợi ích dài hạn</div>
+                </div>
+              </div>
+
+              <div class="mini-box is-speech">
+                <div class="mini-box-title">Lời trình bày khoa học</div>
+                <p>Phương trình Bellman cho phép mô hình ước lượng giá trị của một quyết định dựa trên phần thưởng hiện tại và lợi ích kỳ vọng tại trạng thái kế tiếp. Nhờ cơ chế cập nhật này, thông tin về kết quả cuối chuỗi có thể ảnh hưởng đến giá trị của những quyết định trước đó, qua đó hỗ trợ mô hình học được lợi ích dài hạn của trình tự bài tập.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN II: CQL -->
+        <section class="part-section" id="deep-p2" data-part="PHẦN II. THUẬT TOÁN CONSERVATIVE Q-LEARNING">
+          <div class="part-banner">
+            <span class="part-roman">II</span>
+            <h2>Thuật toán Conservative Q-Learning (CQL)</h2>
+          </div>
+
+          <article class="slide-card" id="deep-10" data-slide-title="10. Tại sao cần sử dụng CQL?">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 10</span></div>
+                <h3 class="slide-title">Tại sao cần sử dụng CQL?</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Những hành động ít xuất hiện trong dữ liệu ngoại tuyến có thể bị mô hình đánh giá quá cao vì thiếu dữ liệu hiệu chỉnh — hiện tượng <strong>Extrapolation Error (Sai số ngoại suy)</strong>.</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ví dụ sai số ngoại suy">
+                <table>
+                  <thead><tr><th>Hành động</th><th>Số lượt quan sát</th><th>Q dự đoán</th></tr></thead>
+                  <tbody>
+                    <tr><th>A</th><td>1.000</td><td>0,05</td></tr>
+                    <tr><th>B</th><td>800</td><td>0,08</td></tr>
+                    <tr><th>C (Thiếu dữ liệu)</th><td>3</td><td>0,25</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Nếu chỉ chọn giá trị Q cao nhất, mô hình sẽ ưu tiên C dù C chỉ có 3 lượt quan sát. CQL được sử dụng nhằm hạn chế vấn đề này.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="deep-11" data-slide-title="11. Công thức hàm mất mát CQL &amp; Ví dụ tính">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">MỤC 11</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Công thức hàm mất mát CQL</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Theo phương trình (2) của bài báo (\(L_{CQL}=E+\alpha P\)):</p>
+              <div class="math-box">
+                \[ \boxed{ \begin{aligned} L_{CQL}={}&\mathbb E_D[(Q_\theta(s,a)-z)^2] +\alpha\mathbb E_D\left[\ln\sum_b e^{Q_\theta(s,b)}-Q_\theta(s,a)\right] \end{aligned} } \]
+              </div>
+              <ul>
+                <li><strong>Sai số Bellman \(E\):</strong> đánh giá chênh lệch giữa dự đoán và mục tiêu; hỗ trợ mạng học giá trị và truyền phần thưởng tương lai.</li>
+                <li><strong>Phạt bảo thủ \(P\):</strong> kéo giá trị các hành động thiếu bằng chứng xuống và ưu tiên lựa chọn có sự hỗ trợ từ dữ liệu lịch sử.</li>
+              </ul>
+
+              <h4>11.4. Ví dụ tính toán CQL cụ thể</h4>
+              <p>Giả sử hành động A được ghi nhận, hành động B thiếu dữ liệu, \(Q(A)=2\), \(z=3\), \(\alpha=2\). Theo quy ước có hệ số \(1/2\) trên slide báo cáo:</p>
+              <div class="math-box">
+                \[ E=\frac{1}{2}(2-3)^2=0,5 \qquad P=\ln(1+e^{Q(B)-2}) \]
+              </div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="So sánh 2 trường hợp tính CQL">
+                <table>
+                  <thead><tr><th>Chỉ tiêu</th><th>TH1: Q(B)=4</th><th>TH2: Q(B)=1</th></tr></thead>
+                  <tbody>
+                    <tr><th>Q(A)</th><td>2</td><td>2</td></tr>
+                    <tr><th>Sai số Bellman \(E\)</th><td>0,5</td><td>0,5</td></tr>
+                    <tr><th>Thành phần phạt \(P\)</th><td>\(\ln(1+e^2)\approx 2,127\)</td><td>\(\ln(1+e^{-1})\approx 0,313\)</td></tr>
+                    <tr><th>Tổng mất mát \(L\)</th><td><strong>4,754</strong></td><td><strong>1,127</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mini-box is-warn">
+                <div class="mini-box-title">Lưu ý khi bảo vệ</div>
+                <p>Phương trình (2) trong bài báo dùng sai số bình phương không chia 2 (\(E=(2-3)^2=1\)), trong khi báo cáo và slide dùng hệ số \(1/2\). Nếu tính theo đúng biểu thức bài báo với cùng ví dụ, tổng mất mát lần lượt là <strong>5,254</strong> và <strong>1,627</strong>. Cần thống nhất quy ước khi trình bày.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-12" data-slide-title="12. Ý nghĩa của hệ số Alpha">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 12</span></div>
+                <h3 class="slide-title">Ý nghĩa của hệ số Alpha (\(\alpha\))</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Các giá trị Alpha trong nghiên cứu">
+                <table class="table-stackable">
+                  <thead><tr><th>Giá trị \(\alpha\)</th><th>Ý nghĩa</th></tr></thead>
+                  <tbody>
+                    <tr><th>0</th><td data-col="Ý nghĩa">Loại bỏ thành phần bảo thủ (CQL không phạt)</td></tr>
+                    <tr><th>0,5 / 1</th><td data-col="Ý nghĩa">Mức phạt thấp / bằng 1</td></tr>
+                    <tr><th>2</th><td data-col="Ý nghĩa">Cấu hình CQL tại A/B – C2 và ACcoding</td></tr>
+                    <tr><th>5</th><td data-col="Ý nghĩa">Cấu hình CQL ở vòng xác nhận R2 (C-R2, D-R2)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Khi \(\alpha\) quá nhỏ:</strong> chưa kiểm soát tốt hành động bị đánh giá quá cao. <strong>Khi \(\alpha\) quá lớn:</strong> mô hình trở nên quá bảo thủ, ưu tiên hành động phổ biến trong lịch sử dù tồn tại lựa chọn khác lợi ích cao hơn. Các giá trị \(\alpha=2\) và \(\alpha=5\) được chọn qua điều chỉnh siêu tham số trên dữ liệu phát triển.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-13" data-slide-title="13. Tham số huấn luyện thực tế trong bài báo">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 13</span></div>
+                <h3 class="slide-title">Các tham số huấn luyện thực tế (Bảng 3)</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 3 tham số huấn luyện">
+                <table>
+                  <thead>
+                    <tr><th>Tham số</th><th>A/B – C2</th><th>C-R2</th><th>D-R2</th><th>ACcoding</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Đầu vào / Hành động</th><td>67 / 40</td><td>67 / 40</td><td>67 / 40</td><td>67 / 40</td></tr>
+                    <tr><th>Lớp ẩn / Nơ-ron</th><td>2 × 128</td><td>2 × 128</td><td>2 × 128</td><td>2 × 128</td></tr>
+                    <tr><th>Batch size</th><td>128</td><td>128</td><td>128</td><td>128</td></tr>
+                    <tr><th>Epoch</th><td>15</td><td>30</td><td>30</td><td>15</td></tr>
+                    <tr><th>Alpha (\(\alpha\))</th><td>2</td><td>5</td><td>5</td><td>2</td></tr>
+                    <tr><th>Gamma (\(\gamma\))</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                    <tr><th>Kích hoạt / Tối ưu</th><td>ReLU / Adam</td><td>ReLU / Adam</td><td>ReLU / Adam</td><td>ReLU / Adam</td></tr>
+                    <tr><th>Learning rate</th><td>Theo vòng đầu</td><td>0,0005</td><td>0,001</td><td>0,001</td></tr>
+                    <tr><th>Cập nhật mạng đích</th><td>20 bước</td><td>5 epoch</td><td>5 epoch</td><td>5 epoch</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li><strong>Epoch &amp; Batch size:</strong> với 5.000 mẫu và Batch size 128, mỗi epoch có \(\lceil 5.000/128\rceil=40\) bước; 15 epoch tương ứng 600 bước cập nhật.</li>
+                <li><strong>Target Network:</strong> đồng bộ mỗi 20 bước ở A/B (600/20 = 30 lần) và mỗi 5 epoch ở R2 (30/5 = 6 lần).</li>
+                <li><strong>Gamma \(\gamma=1\):</strong> giữ nguyên trọng số phần thưởng cuối chuỗi hữu hạn 20 lượt (\(G_1=\gamma^{19}\times0,15=0,1500\), thay vì giảm còn 0,0203 nếu \(\gamma=0,9\)).</li>
+                <li><strong>ReLU:</strong> \(\operatorname{ReLU}(x)=\max(0,x)\) giúp mạng biểu diễn quan hệ phi tuyến.</li>
+              </ul>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN III: MÔ PHỎNG -->
+        <section class="part-section" id="deep-p3" data-part="PHẦN III. CƠ CHẾ MÔ PHỎNG NĂNG LỰC NGƯỜI HỌC">
+          <div class="part-banner">
+            <span class="part-roman">III</span>
+            <h2>Cơ chế mô phỏng năng lực người học</h2>
+          </div>
+
+          <article class="slide-card" id="deep-14" data-slide-title="14. Bốn môi trường mô phỏng trong nghiên cứu">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 14</span></div>
+                <h3 class="slide-title">Bốn môi trường mô phỏng trong nghiên cứu</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bốn môi trường mô phỏng">
+                <table class="table-stackable">
+                  <thead><tr><th>Môi trường</th><th>Cơ chế</th></tr></thead>
+                  <tbody>
+                    <tr><th>A</th><td data-col="Cơ chế">Mức tiến bộ phụ thuộc vào mức độ làm chủ kiến thức tiên quyết</td></tr>
+                    <tr><th>B</th><td data-col="Cơ chế">Năng lực liên tục và chuyển giao một phần tiến bộ sang chủ đề con</td></tr>
+                    <tr><th>C-R2</th><td data-col="Cơ chế">Quan hệ giữa các chủ đề được mô hình hóa bằng mạng đối xứng</td></tr>
+                    <tr><th>D-R2</th><td data-col="Cơ chế">Kiến thức phân tầng và chuyển giao tiến bộ có độ trễ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4>14.1. Khả năng tiếp tục tiến bộ</h4>
+              <div class="math-box">\[ \boxed{R_k=\sigma(-0,9x_k)} \qquad \sigma(x)=\frac{1}{1+e^{-x}} \]</div>
+              <p>Khi \(x_k\) tăng từ −2 lên 2, dư địa tiến bộ \(R_k\) giảm từ 0,8581 xuống 0,1419, hạn chế hiện tượng sinh lợi ích lớn khi luyện mãi nội dung đã thành thạo.</p>
+
+              <h4>14.2. Mức độ sẵn sàng của C-R2 (Phương trình 6)</h4>
+              <div class="math-box">\[ \boxed{r_C=0,95\sigma\left(1,8[F(U)+0,6]\right)} \qquad F(S)=\frac{\operatorname{mean}(S)+\min(S)}{2} \]</div>
+              <p>Ví dụ với \(U=[0,2;0,4;0,6;0,8;0,3;0,5;0,7;0,5]\): \(\text{Mean}=0,5\), \(\text{Min}=0,2 \Rightarrow F(U)=0,35 \Rightarrow r_C\approx 0,8045\). Với \(x_k=0,2 \Rightarrow R_k\approx 0,4551 \Rightarrow \Delta x_k\propto 0,3661\) (đây là tích hai hệ số điều chỉnh, <strong>không</strong> diễn giải là tăng 36,61% năng lực sau một bài).</p>
+
+              <h4>14.3. Cấu trúc 3 tầng của D-R2</h4>
+              <div class="math-box">\[ r_D=\begin{cases} 1 & \text{Tầng 0}\\ \sigma(2[F(L)+0,4]) & \text{Tầng 1 và 2} \end{cases} \]</div>
+              <div class="flow-card">
+                <div class="flow-caption">Cấu trúc mô phỏng ba tầng &amp; chuyển giao 45% có độ trễ</div>
+                <div class="flow-stack">
+                  <div class="flow-node is-accent">Tầng 0 – Ba chủ đề nền tảng</div>
+                  <div class="flow-arrow">↓ Chuyển giao 45% sau một lượt</div>
+                  <div class="flow-node">Tầng 1 – Ba chủ đề trung gian</div>
+                  <div class="flow-arrow">↓ Chuyển giao 45% sau một lượt</div>
+                  <div class="flow-node is-teal">Tầng 2 – Hai chủ đề nâng cao</div>
+                </div>
+              </div>
+              <p>Ví dụ: mức tăng trực tiếp 0,1 chia đều cho 3 chủ đề tầng tiếp theo \(\Rightarrow \boxed{Transfer=\frac{0,45\times0,1}{3}=0,015}\).</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN IV: ĐỐI CHỨNG -->
+        <section class="part-section" id="deep-p4" data-part="PHẦN IV. CÁC PHƯƠNG PHÁP ĐỐI CHỨNG">
+          <div class="part-banner">
+            <span class="part-roman">IV</span>
+            <h2>Các phương pháp đối chứng</h2>
+          </div>
+
+          <article class="slide-card" id="deep-15" data-slide-title="15. Rule-based – Quy tắc tiên quyết">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 15</span></div>
+                <h3 class="slide-title">Rule-based – Quy tắc tiên quyết</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">\[ \boxed{ I(s,a)=\begin{cases} 1 & \forall j\in Pre(a),m_j(s)\geq\tau\\ 0 & \text{Ngược lại} \end{cases} } \]</div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ngưỡng tiên quyết Bảng 1">
+                <table class="table-stackable">
+                  <thead><tr><th>Giai đoạn</th><th>Ngưỡng \(\tau\)</th></tr></thead>
+                  <tbody>
+                    <tr><th>Phát triển môi trường A</th><td data-col="Ngưỡng">0,50</td></tr>
+                    <tr><th>Phát triển môi trường B</th><td data-col="Ngưỡng">0,60</td></tr>
+                    <tr><th>So sánh H2 tại A/B</th><td data-col="Ngưỡng">0,60</td></tr>
+                    <tr><th>C-R2 và D-R2</th><td data-col="Ngưỡng">0,55</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Ví dụ: Lập trình cơ bản 0,80 và Cấu trúc dữ liệu 0,45 (\(\min=0,45&lt;0,60\)) \(\Rightarrow\) Quy hoạch động chưa đủ điều kiện. Khi Cấu trúc dữ liệu đạt 0,65 (\(\min=0,65\ge 0,60\)) \(\Rightarrow\) được đưa vào tập lựa chọn.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-16" data-slide-title="16. Behavioral Cloning – Học bắt chước">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 16</span></div>
+                <h3 class="slide-title">Behavioral Cloning – Học bắt chước</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">\[ \boxed{L_{BC}=-\mathbb E[\log\pi(a|s)]} \]</div>
+              <p>Nếu xác suất dự đoán đúng hành động lịch sử là 0,8 thì \(L=-\ln(0,8)\approx 0,223\); nếu chỉ đạt 0,2 thì \(L=-\ln(0,2)\approx 1,609\). BC kiểm tra xem tối ưu phần thưởng bằng RL có thực sự vượt trội hơn việc bắt chước lựa chọn sẵn có hay không.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-17" data-slide-title="17. Implicit Q-Learning – IQL">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 17</span></div>
+                <h3 class="slide-title">Implicit Q-Learning – IQL</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Theo phương trình (4) và (5), đặt \(u_V=Q_{\bar{\theta}}(s,a)-V(s)\) và \(u_\pi=Q_\theta(s,a)-V(s)\):</p>
+              <div class="math-box">
+                \[ \boxed{L_V=\mathbb{E}\left[|\tau-\mathbf{1}_{u_V<0}|u_V^2\right]} \qquad \boxed{L_{actor}=-\mathbb{E}\left[\min(100,e^{u_\pi/T})\log\pi(a|s)\right]} \]
+              </div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Cấu hình IQL">
+                <table>
+                  <thead><tr><th>Môi trường</th><th>\(\tau\) (Expectile)</th><th>\(T\) (Temperature)</th></tr></thead>
+                  <tbody>
+                    <tr><th>C-R2</th><td>0,8</td><td>3</td></tr>
+                    <tr><th>D-R2</th><td>0,7</td><td>1</td></tr>
+                    <tr><th>ACcoding</th><td>0,7</td><td>1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Về bản chất, IQL ưu tiên học những hành động đã xuất hiện trong dữ liệu và có lợi ích ước lượng cao hơn mức giá trị trạng thái \(V(s)\).</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN V: DỮ LIỆU & KẾT QUẢ -->
+        <section class="part-section" id="deep-p5" data-part="PHẦN V. DỮ LIỆU VÀ KẾT QUẢ THỰC NGHIỆM TỪ PAPER">
+          <div class="part-banner">
+            <span class="part-roman">V</span>
+            <h2>Dữ liệu và kết quả thực nghiệm từ Paper</h2>
+          </div>
+
+          <article class="slide-card" id="deep-18" data-slide-title="18. Quy mô dữ liệu &amp; Điều kiện thu thập">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 18</span></div>
+                <h3 class="slide-title">Quy mô dữ liệu &amp; Điều kiện thu thập</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p><strong>18.1. Dữ liệu mô phỏng:</strong> 4 môi trường, 8 chủ đề, 5 mức độ khó, 40 hành động, 67 đặc trưng, chuỗi dài 20. Vòng A/B có 10 khối × 250 chuỗi × 20 lượt = <strong>50.000</strong> chuyển trạng thái mỗi điều kiện; 2 môi trường × 4 điều kiện = <strong>400.000</strong> lượt chuyển trạng thái; đánh giá trên 500 hồ sơ mới mỗi môi trường. Mỗi khối R2 có 20.000 chuyển trạng thái.</p>
+
+              <h4>18.2. Bảng 2: Các điều kiện thu thập dữ liệu</h4>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 2 điều kiện thu thập dữ liệu">
+                <table>
+                  <thead><tr><th>Điều kiện</th><th>Hành động khả dụng</th><th>Theo làm chủ</th><th>ZPD</th><th>Ngẫu nhiên</th></tr></thead>
+                  <tbody>
+                    <tr><th>C1</th><td>40</td><td>50%</td><td>25%</td><td>25%</td></tr>
+                    <tr><th>C2</th><td>19</td><td>55%</td><td>25%</td><td>20%</td></tr>
+                    <tr><th>C3</th><td>40</td><td>85%</td><td>0%</td><td>15%</td></tr>
+                    <tr><th>C4</th><td>19</td><td>85%</td><td>0%</td><td>15%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Trong C2: \(\boxed{Coverage=\frac{19}{40}\times100=47,5\%}\) không gian hành động khi ghi dữ liệu, trong khi đánh giá cho phép chọn cả 40 hành động.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-19" data-slide-title="19. Dữ liệu người học thực tế ACcoding">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 19</span></div>
+                <h3 class="slide-title">Dữ liệu người học thực tế ACcoding</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Thống kê dữ liệu ACcoding">
+                <table class="table-stackable">
+                  <thead><tr><th>Thông tin</th><th>Số lượng</th></tr></thead>
+                  <tbody>
+                    <tr><th>Lượt nộp ban đầu / Sinh viên / Bài tập</th><td data-col="Số lượng">4.046.652 / 27.444 / 4.559</td></tr>
+                    <tr><th>Cuộc thi bị loại do thời gian bất thường</th><td data-col="Số lượng">86</td></tr>
+                    <tr><th>Chuỗi hợp lệ / Chuyển trạng thái hợp lệ</th><td data-col="Số lượng">48.763 / 975.260</td></tr>
+                    <tr><th>Phân chia người học (70% / 15% / 15%)</th><td data-col="Số lượng">9.560 train / 2.049 val / 2.048 test</td></tr>
+                    <tr><th>Chuyển trạng thái tập huấn luyện</th><td data-col="Số lượng">682.080</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="flow-card">
+                <div class="flow-caption">Quy trình làm sạch và chia dữ liệu ACcoding</div>
+                <div class="flow-stack">
+                  <div class="flow-node">4.046.652 lượt nộp ban đầu → Loại 86 cuộc thi bất thường</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Sắp xếp lịch sử → Giữ kết quả đầu mỗi cặp (sinh viên, bài)</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Loại thiếu chủ đề/độ khó → Phân 8 chủ đề × 5 mức khó</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-accent">Chia chuỗi 20 lượt không chồng lấn: 48.763 chuỗi (975.260 bước)</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-branch cols-3">
+                    <div class="flow-branch-col"><span class="flow-branch-tag">70%</span><div class="flow-node">Huấn luyện</div></div>
+                    <div class="flow-branch-col"><span class="flow-branch-tag">15%</span><div class="flow-node">Xác thực</div></div>
+                    <div class="flow-branch-col"><span class="flow-branch-tag">15%</span><div class="flow-node">Kiểm tra</div></div>
+                  </div>
+                </div>
+              </div>
+              <p>Chia dữ liệu theo người học giúp hạn chế rò rỉ dữ liệu. Dữ liệu này phục vụ đánh giá hành vi lựa chọn bài tập, chưa đủ để chứng minh tác động đến tiến bộ thực tế của sinh viên.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="deep-20" data-slide-title="20. Kết quả thực nghiệm đầy đủ (Bảng 7)">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">MỤC 20</span>
+                  <span class="priority-tag">Trọng tâm</span>
+                </div>
+                <h3 class="slide-title">Kết quả thực nghiệm đầy đủ (Bảng 7)</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Đơn vị là điểm phần trăm (Vòng A/B dùng mức tăng lấy mẫu; R2 dùng mức tăng kỳ vọng):</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 7 kết quả thực nghiệm">
+                <table>
+                  <thead>
+                    <tr><th>Phương pháp</th><th>A–C2</th><th>B–C2</th><th>C-R2</th><th>D-R2</th><th>R2 TH</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Quy tắc tiên quyết</th><td>10,38</td><td>10,87</td><td>4,09</td><td>4,91</td><td>4,50</td></tr>
+                    <tr><th>WorstTopicRule</th><td>—</td><td>—</td><td>3,96</td><td>5,49</td><td>4,73</td></tr>
+                    <tr><th>CQL</th><td>9,32</td><td>8,22</td><td>4,01</td><td>4,92</td><td>4,47</td></tr>
+                    <tr><th>DQN</th><td>6,23</td><td>5,14</td><td>3,22</td><td>4,36</td><td>3,79</td></tr>
+                    <tr><th>CQL không phạt</th><td>5,59</td><td>4,63</td><td>3,21</td><td>3,97</td><td>3,59</td></tr>
+                    <tr><th>BC</th><td>9,31</td><td>8,95</td><td>4,03</td><td>4,90</td><td>4,46</td></tr>
+                    <tr><th>IQL-AWR</th><td>9,09</td><td>9,22</td><td>4,03</td><td>4,93</td><td>4,48</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <ul>
+                <li><strong>CQL vs CQL không phạt:</strong> Môi trường A hơn \(9,32-5,59=\mathbf{3,73}\); Môi trường B hơn \(8,22-4,63=\mathbf{3,59}\) điểm %.</li>
+                <li><strong>CQL vs DQN (Vòng 1):</strong> \(\Delta G=\mathbf{3,086}\) điểm %, \(CI_{95\%}=[2,418;\;3,754]\), \(p=3,69\times10^{-6}\) (vượt ngưỡng thực tiễn 2 điểm %).</li>
+                <li><strong>CQL vs Quy tắc tiên quyết (A/B):</strong> Rule-based cao hơn \(\Delta G_{Rule-CQL}=\mathbf{1,855}\), \(CI_{95\%}=[1,530;\;2,179]\) (nhờ được cung cấp đúng cấu trúc tiên quyết của môi trường A và B).</li>
+                <li><strong>Vòng xác nhận R2 (CQL vs DQN):</strong> \(\Delta G=\mathbf{0,675}\), \(CI_{95\%}=[0,412;\;0,937]\), \(p=0,000147\) (có ý nghĩa thống kê nhưng dưới ngưỡng thực tiễn 2 điểm %).</li>
+              </ul>
+              <p><strong>Tại sao chọn ngưỡng 2 điểm phần trăm?</strong> Trên bài kiểm tra 20 câu, \(0,02\times20=0,4\) câu đúng kỳ vọng.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-21" data-slide-title="21. Công thức đánh giá độ tin cậy của kết quả">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 21</span></div>
+                <h3 class="slide-title">Công thức đánh giá độ tin cậy của kết quả</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">
+                \[ d_i=G_i(A)-G_i(B) \qquad \bar d=\frac{1}{n}\sum_{i=1}^{n}d_i \qquad s_d=\sqrt{\frac{\sum_{i=1}^{n}(d_i-\bar d)^2}{n-1}} \]
+                \[ \boxed{CI_{95\%}=\bar d\pm t_{0,975;n-1}\frac{s_d}{\sqrt n}} \]
+              </div>
+              <p>Vòng đầu dùng 10 chỉ số khối ghép cặp (9 bậc tự do); vòng xác nhận dùng 12 lần thực hiện ghép cặp. Khoảng tin cậy hoàn toàn &gt; 2 cho thấy lợi ích vượt mốc thực tiễn; nằm giữa (0, 2) là có ý nghĩa thống kê nhưng lợi ích nhỏ.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-22" data-slide-title="22. Kết quả phân tích trên ACcoding (Bảng 5)">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 22</span></div>
+                <h3 class="slide-title">Kết quả phân tích trên ACcoding (Bảng 5)</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng 5 kết quả trên ACcoding">
+                <table>
+                  <thead><tr><th>Phương pháp</th><th>Tần suất lịch sử TB</th><th>Tỷ lệ trùng hành động</th></tr></thead>
+                  <tbody>
+                    <tr><th>BC</th><td>0,1498</td><td>34,85%</td></tr>
+                    <tr><th>CQL không phạt</th><td>0,0332</td><td>3,20%</td></tr>
+                    <tr><th>CQL</th><td>0,1631</td><td>31,63%</td></tr>
+                    <tr><th>IQL-AWR</th><td>0,1578</td><td>34,68%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="math-box">\[ Agreement=\frac{\sum_{i=1}^{N}\mathbf{1}(\hat a_i=a_i)}{N} \]</div>
+              <p>CQL trùng khớp cao hơn CQL không phạt \(31,63-3,20=\mathbf{28,43}\) điểm phần trăm. Tuy nhiên, không thể dùng tỷ lệ trùng khớp hành vi để kết luận sinh viên học tốt hơn 28,43%.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN VI: RAG -->
+        <section class="part-section" id="deep-p6" data-part="PHẦN VI. RETRIEVAL-AUGMENTED GENERATION – RAG">
+          <div class="part-banner">
+            <span class="part-roman">VI</span>
+            <h2>Retrieval-Augmented Generation – RAG</h2>
+          </div>
+
+          <article class="slide-card" id="deep-23" data-slide-title="23. RAG là gì và tại sao cần RAG?">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 23</span></div>
+                <h3 class="slide-title">RAG là gì và tại sao cần RAG?</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Retrieval-Augmented Generation kết hợp truy xuất thông tin và tạo sinh ngôn ngữ để giải thích kiến thức lập trình, phân tích lỗi làm bài theo ngữ cảnh khóa học và hạn chế sinh nội dung thiếu căn cứ.</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="So sánh LLM thông thường và LLM kết hợp RAG">
+                <table>
+                  <thead><tr><th>Tiêu chí</th><th>LLM thông thường</th><th>LLM + RAG</th></tr></thead>
+                  <tbody>
+                    <tr><th>Nguồn kiến thức</th><td>Kiến thức đã học &amp; ngữ cảnh cấp sẵn</td><td>Bổ sung đoạn truy xuất từ kho học liệu</td></tr>
+                    <tr><th>Cập nhật học liệu</th><td>Cần nhồi thêm ngữ cảnh / cập nhật mô hình</td><td>Cập nhật kho tài liệu và lập chỉ mục</td></tr>
+                    <tr><th>Phạm vi / Kiểm chứng</th><td>Rộng; khó đối chiếu nguồn</td><td>Giới hạn theo khóa học; đối chiếu học liệu</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-24" data-slide-title="24. Quy trình hoạt động của RAG">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 24</span></div>
+                <h3 class="slide-title">Quy trình hoạt động của RAG</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="flow-card">
+                <div class="flow-caption">Giai đoạn 1. Chuẩn bị và lập chỉ mục học liệu</div>
+                <div class="flow-stack">
+                  <div class="flow-node">Học liệu khóa học → Trích xuất &amp; làm sạch</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Phân đoạn văn bản → Mã hóa ngữ nghĩa</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-teal">Vectơ biểu diễn → Kho lưu trữ &amp; chỉ mục vectơ</div>
+                </div>
+              </div>
+
+              <div class="flow-card">
+                <div class="flow-caption">Giai đoạn 2. Truy xuất và tạo sinh câu trả lời</div>
+                <div class="flow-stack">
+                  <div class="flow-node is-accent">Câu hỏi sinh viên → Mã hóa thành vectơ</div>
+                  <div class="flow-arrow">↓ (Đối chiếu với Kho học liệu khóa học)</div>
+                  <div class="flow-node">Tính độ tương đồng → Chọn tối đa 3 đoạn liên quan</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node">Kết hợp câu hỏi &amp; ngữ cảnh → Mô hình ngôn ngữ lớn</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-teal">Phản hồi cho sinh viên</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-25" data-slide-title="25 &amp; 26. Embedding &amp; Cosine Similarity">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 25–26</span></div>
+                <h3 class="slide-title">Công thức Embedding &amp; Cosine Similarity</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">
+                \[ \boxed{\mathbf v_i=f_\theta(D_i)} \qquad \boxed{\mathbf q=f_\theta(Q)} \]
+                \[ \boxed{ Cosine(\mathbf q,\mathbf d)=\frac{\mathbf q\cdot\mathbf d}{\|\mathbf q\|\|\mathbf d\|}=\frac{\sum_{i=1}^{n}q_id_i}{\sqrt{\sum_{i=1}^{n}q_i^2}\sqrt{\sum_{i=1}^{n}d_i^2}} } \]
+              </div>
+              <p>Giá trị Cosine nằm trong \([-1, 1]\): 1 là cùng hướng, 0,8 tương đối gần hướng, 0 vuông góc, −1 ngược hướng. Điểm 0,8 không có nghĩa câu trả lời chính xác 80%.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-27" data-slide-title="27. Ví dụ tính toán RAG hoàn chỉnh">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 27</span></div>
+                <h3 class="slide-title">Ví dụ tính toán RAG hoàn chỉnh trong LearnSmart AI</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Câu hỏi: <em>“Vì sao mảng có 5 phần tử nhưng khi truy cập chỉ số 5 lại báo lỗi?”</em> với \(q=(1,0)\) và 4 đoạn \(D_1=(4,3), D_2=(3,4), D_3=(1,2), D_4=(0,1)\):</p>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Xếp hạng độ tương đồng Cosine Top-K=3">
+                <table>
+                  <thead><tr><th>Hạng</th><th>Nội dung học liệu</th><th>Cosine</th><th>Kết quả</th></tr></thead>
+                  <tbody>
+                    <tr><th>1</th><td>Quy tắc đánh chỉ số mảng</td><td>\(4/5=0,800\)</td><td>Chọn</td></tr>
+                    <tr><th>2</th><td>Điều kiện dừng vòng lặp</td><td>\(3/5=0,600\)</td><td>Chọn</td></tr>
+                    <tr><th>3</th><td>Giới hạn truy cập mảng</td><td>\(1/\sqrt{5}\approx0,447\)</td><td>Chọn</td></tr>
+                    <tr><th>4</th><td>Thuật toán sắp xếp</td><td>\(0,000\)</td><td>Loại</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="math-box">
+                \[ \boxed{K=3} \qquad C=D_1\oplus D_2\oplus D_3 \qquad \boxed{Answer=LLM(Q,C)} \]
+              </div>
+              <div class="mini-box is-teal">
+                <div class="mini-box-title">Ví dụ phản hồi</div>
+                <p>Trong mảng có năm phần tử và được đánh chỉ số từ 0, các vị trí hợp lệ lần lượt là 0, 1, 2, 3 và 4. Khi truy cập chỉ số 5, bạn đang yêu cầu phần tử thứ sáu, vượt quá phạm vi của mảng. Hãy kiểm tra điều kiện dừng của vòng lặp và chỉ số phần tử cuối cùng.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-28" data-slide-title="28 &amp; 29. Tham số &amp; Số liệu thực tế RAG">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 28–29</span></div>
+                <h3 class="slide-title">Tham số quan trọng &amp; Số liệu thực tế của RAG</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Tham số và số liệu thực tế RAG">
+                <table class="table-stackable">
+                  <thead><tr><th>Tham số / Chỉ tiêu</th><th>Giá trị / Trạng thái trong báo cáo</th></tr></thead>
+                  <tbody>
+                    <tr><th>Top-K / Similarity</th><td data-col="Giá trị"><strong>3</strong> đoạn tối đa / Cosine trong cơ sở lý thuyết</td></tr>
+                    <tr><th>Timeout / Scope</th><td data-col="Giá trị"><strong>30 giây</strong> / Theo khóa học</td></tr>
+                    <tr><th>Chunk size / Overlap / Dim / Temp / Max tokens</th><td data-col="Giá trị">Chưa đủ thông tin xác nhận trong báo cáo (ví dụ minh họa: Stride = 500 − 50 = 450; \(P_i=\frac{e^{z_i/T}}{\sum_j e^{z_j/T}}\))</td></tr>
+                    <tr><th>Sự kiện đặt câu hỏi / Bản ghi hội thoại</th><td data-col="Giá trị"><strong>1.883</strong> sự kiện / <strong>1.224</strong> bản ghi (từ hai nguồn thống kê khác nhau, không cộng hay chia tỷ lệ trực tiếp)</td></tr>
+                    <tr><th>Bộ câu hỏi đánh giá dự kiến</th><td data-col="Giá trị">30–50 câu (đánh giá định lượng RAG &amp; độ trễ thực tế chưa thực hiện)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>Kết luận trình bày:</strong> Hệ thống đã tích hợp truy xuất học liệu, phản hồi theo ngữ cảnh khóa học và ghi nhận tương tác; chưa kết luận định lượng về tỷ lệ tăng độ chính xác hay cải thiện điểm số từ RAG.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN VII: PHỐI HỢP -->
+        <section class="part-section" id="deep-p7" data-part="PHẦN VII. MỐI QUAN HỆ GIỮA RL, CQL VÀ RAG">
+          <div class="part-banner">
+            <span class="part-roman">VII</span>
+            <h2>Mối quan hệ giữa RL, CQL và RAG</h2>
+          </div>
+
+          <article class="slide-card" id="deep-30" data-slide-title="30. Cách phối hợp các thành phần trong LearnSmart AI">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 30</span></div>
+                <h3 class="slide-title">Cách phối hợp các thành phần trong LearnSmart AI</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="flow-card">
+                <div class="flow-caption">Chu trình vận hành hệ thống &amp; nhánh nghiên cứu CQL</div>
+                <div class="flow-stack">
+                  <div class="flow-node">Sinh viên làm bài → Chấm bài tự động → Lưu lịch sử học tập</div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-branch">
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Trực tuyến</span>
+                      <div class="flow-node is-accent">Đánh giá làm chủ → Đề xuất nội dung → Luyện tập</div>
+                    </div>
+                    <div class="flow-branch-col">
+                      <span class="flow-branch-tag">Ngoại tuyến</span>
+                      <div class="flow-node">Nghiên cứu CQL → Kiểm chứng trước tích hợp</div>
+                    </div>
+                  </div>
+                  <div class="flow-arrow">↓</div>
+                  <div class="flow-node is-decision">Gặp khó khăn? (Có / Không)</div>
+                  <div class="flow-arrow">↓ Có</div>
+                  <div class="flow-node is-teal">Đặt câu hỏi → RAG truy xuất học liệu → LLM giải thích → Điều chỉnh lời giải</div>
+                </div>
+              </div>
+
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Phân biệt vai trò các thành phần">
+                <table class="table-stackable">
+                  <thead><tr><th>Thành phần</th><th>Câu hỏi giải quyết</th></tr></thead>
+                  <tbody>
+                    <tr><th>Familiarity</th><td data-col="Câu hỏi">Sinh viên đã thực hiện tốt chủ đề nào?</td></tr>
+                    <tr><th>Rule-based</th><td data-col="Câu hỏi">Sinh viên cần ưu tiên củng cố nội dung nào?</td></tr>
+                    <tr><th>RL</th><td data-col="Câu hỏi">Trình tự nào có khả năng tạo ra lợi ích dài hạn?</td></tr>
+                    <tr><th>Bellman</th><td data-col="Câu hỏi">Lợi ích tương lai liên hệ với quyết định hiện tại như thế nào?</td></tr>
+                    <tr><th>CQL</th><td data-col="Câu hỏi">Làm thế nào hạn chế đánh giá quá cao khi dữ liệu thiếu?</td></tr>
+                    <tr><th>Prerequisite</th><td data-col="Câu hỏi">Sinh viên đã đủ kiến thức nền chưa?</td></tr>
+                    <tr><th>RAG</th><td data-col="Câu hỏi">Nội dung học liệu nào liên quan đến khó khăn hiện tại?</td></tr>
+                    <tr><th>LLM</th><td data-col="Câu hỏi">Làm thế nào diễn giải kiến thức để sinh viên hiểu?</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-31" data-slide-title="31. Công thức kết hợp CQL và điều kiện tiên quyết">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 31</span></div>
+                <h3 class="slide-title">Công thức kết hợp CQL và điều kiện tiên quyết</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="math-box">
+                \[ F(c)=\frac{N_{accepted}(c)}{N_{attempts}(c)} \qquad A_{valid}(s)=\{a\in A\mid\forall j\in Pre(a),m_j(s)\geq\tau\} \]
+                \[ A_{ready}(s)=\{a\in A_{valid}(s)\mid N(s,a)>0\} \qquad \boxed{a^*=\arg\max_{a\in A_{ready}(s)}Q_{CQL}(s,a)} \]
+              </div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Ví dụ kết hợp CQL và tiên quyết">
+                <table>
+                  <thead><tr><th>Hành động</th><th>Q minh họa</th><th>Đủ tiên quyết</th><th>Kết quả</th></tr></thead>
+                  <tbody>
+                    <tr><th>Lập trình cơ bản</th><td>0,04</td><td>Có</td><td>Giữ lại</td></tr>
+                    <tr><th>Cấu trúc dữ liệu</th><td>0,06</td><td>Có</td><td><strong>Lựa chọn</strong></td></tr>
+                    <tr><th>Quy hoạch động</th><td>0,09</td><td>Không</td><td>Loại</td></tr>
+                    <tr><th>Thuật toán tham lam</th><td>0,05</td><td>Có</td><td>Giữ lại</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Để triển khai phương án này, cần giải quyết sự khác biệt giữa 3 mức độ khó trên hệ thống thực tế và 5 mức trong nghiên cứu, đồng thời chuẩn hóa cách ánh xạ chủ đề và 67 đặc trưng trạng thái.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- PHẦN VIII: BÀI ĐỌC & CON SỐ -->
+        <section class="part-section" id="deep-p8" data-part="PHẦN VIII. BÀI ĐỌC CHUYÊN SÂU &amp; SỐ LIỆU GHI NHỚ">
+          <div class="part-banner">
+            <span class="part-roman">VIII</span>
+            <h2>Bài đọc chuyên sâu &amp; Số liệu cần ghi nhớ</h2>
+          </div>
+
+          <article class="slide-card" id="deep-32" data-slide-title="32. Lời thuyết trình chuyên sâu về RL và CQL">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 32</span></div>
+                <h3 class="slide-title">Lời thuyết trình về RL và CQL</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Kính thưa Hội đồng, trong nghiên cứu này, em tiếp cận bài toán cá nhân hóa học tập dưới góc độ ra quyết định tuần tự.</p>
+              <p>Cơ sở của cách tiếp cận này xuất phát từ việc mỗi bài tập được lựa chọn đều có khả năng làm thay đổi trạng thái kiến thức của người học, qua đó ảnh hưởng đến hiệu quả tiếp thu những nội dung tiếp theo.</p>
+              <p>Trên cơ sở đó, em mô hình hóa bài toán lựa chọn bài tập dưới dạng quá trình quyết định Markov, bao gồm không gian trạng thái, không gian hành động, quy luật chuyển đổi trạng thái, hàm phần thưởng và hệ số chiết khấu.</p>
+              <p>Trong thiết kế thực nghiệm, trạng thái người học được biểu diễn bằng 67 đặc trưng, phản ánh lịch sử luyện tập, tần suất tiếp cận từng chủ đề, độ khó, kết quả gần nhất và mức độ làm chủ kiến thức ước lượng.</p>
+              <p>Không gian hành động gồm 40 lựa chọn, tương ứng với tám chủ đề và năm mức độ khó. Mỗi chuỗi học tập được thiết lập gồm 20 lượt lựa chọn bài tập.</p>
+              <p>Để đánh giá hiệu quả của một chính sách, em sử dụng sự chênh lệch kết quả kiểm tra trước và sau quá trình luyện tập làm phần thưởng cuối chuỗi.</p>
+              <p>Chẳng hạn, nếu một sinh viên giả lập có kết quả kiểm tra đầu vào là 60% và sau quá trình học đạt 75%, chính sách lựa chọn bài tập sẽ ghi nhận mức tiến bộ 15 điểm phần trăm.</p>
+              <p>Trong quá trình huấn luyện, phương trình Bellman cho phép mô hình liên kết giá trị của hành động hiện tại với lợi ích kỳ vọng tại trạng thái tiếp theo. Thông qua nhiều lần cập nhật, tín hiệu về kết quả cuối chuỗi có thể được truyền về những quyết định trước đó.</p>
+              <p>Tuy nhiên, một trong những hạn chế của học tăng cường ngoại tuyến là dữ liệu lịch sử thường có độ bao phủ không đồng đều. Đối với những hành động ít được quan sát, mạng nơ-ron có thể đưa ra những ước lượng quá lạc quan.</p>
+              <p>Để giải quyết vấn đề này, em nghiên cứu thuật toán Conservative Q-Learning. Hàm mục tiêu của thuật toán bao gồm hai thành phần, gồm sai số Bellman và thành phần phạt bảo thủ.</p>
+              <p>Sai số Bellman giúp mô hình học giá trị dài hạn của hành động. Thành phần bảo thủ giúp hạn chế những dự đoán có giá trị cao nhưng thiếu sự hỗ trợ từ dữ liệu lịch sử.</p>
+              <p>Hệ số Alpha được sử dụng để điều chỉnh mức độ ảnh hưởng của thành phần bảo thủ. Trong nghiên cứu, em sử dụng Alpha bằng hai cho điều kiện C2 ở vòng đầu và Alpha bằng năm trong vòng thực nghiệm xác nhận.</p>
+              <p>Để xác định đóng góp riêng của thành phần này, em thiết lập một phiên bản đối chứng với cùng cấu hình huấn luyện và đưa hệ số Alpha về không.</p>
+              <p>Kết quả cho thấy, trong điều kiện dữ liệu chỉ bao phủ 19 trên 40 hành động, việc bổ sung thành phần bảo thủ giúp mức tiến bộ trung bình tăng thêm 3,73 điểm phần trăm tại môi trường A và 3,59 điểm phần trăm tại môi trường B.</p>
+              <p>Khi so sánh với DQN, CQL đạt mức cải thiện trung bình 3,086 điểm phần trăm trong vòng thực nghiệm đầu tiên. Tuy nhiên, trong vòng thực nghiệm xác nhận, mức chênh lệch đạt 0,675 điểm phần trăm và thấp hơn ngưỡng ý nghĩa thực tiễn mà nghiên cứu đã lựa chọn.</p>
+              <p>Bên cạnh đó, phương pháp dựa trên quy tắc tiên quyết vẫn đạt kết quả cao hơn CQL tại hai môi trường ban đầu.</p>
+              <p>Từ những kết quả này, em nhận thấy hiệu quả của học tăng cường ngoại tuyến phụ thuộc đáng kể vào đặc điểm dữ liệu và cấu trúc của môi trường học tập. Đồng thời, tri thức sư phạm vẫn giữ vai trò quan trọng trong việc xây dựng một chính sách đề xuất phù hợp.</p>
+              <p>Đây cũng là cơ sở để em đề xuất hướng phát triển kết hợp giữa điều kiện tiên quyết và khả năng tối ưu hóa lợi ích dài hạn của CQL.</p>
+            </div>
+          </article>
+
+          <article class="slide-card" id="deep-33" data-slide-title="33. Lời thuyết trình chuyên sâu về RAG">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker"><span class="slide-num">MỤC 33</span></div>
+                <h3 class="slide-title">Lời thuyết trình về RAG</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <p>Bên cạnh bài toán lựa chọn nội dung học tập, một vấn đề quan trọng khác trong quá trình tự học lập trình là khả năng tiếp cận sự hỗ trợ phù hợp khi sinh viên gặp khó khăn.</p>
+              <p>Các mô hình ngôn ngữ lớn có khả năng tạo sinh và diễn giải văn bản linh hoạt. Tuy nhiên, khi thiếu ngữ cảnh chuyên biệt của khóa học, phản hồi có thể chưa phù hợp với phạm vi kiến thức hoặc nội dung mà sinh viên đang tiếp cận.</p>
+              <p>Để giải quyết vấn đề này, em ứng dụng kỹ thuật Retrieval-Augmented Generation, gọi tắt là RAG, vào chức năng trợ lý học tập.</p>
+              <p>Về nguyên lý, quá trình hoạt động của RAG được chia thành hai giai đoạn chính.</p>
+              <p>Trong giai đoạn đầu tiên, hệ thống thu thập và phân chia học liệu thành những đoạn văn bản có nội dung tương đối độc lập. Các đoạn văn bản được chuyển đổi thành những vectơ biểu diễn ngữ nghĩa và lưu trữ để phục vụ quá trình truy xuất.</p>
+              <p>Trong giai đoạn thứ hai, khi sinh viên đặt câu hỏi, hệ thống biểu diễn câu hỏi trong cùng không gian vectơ với các đoạn học liệu.</p>
+              <p>Nguyên lý đánh giá mức độ liên quan có thể được mô tả thông qua công thức Cosine Similarity. Công thức này xác định mức độ tương đồng về hướng giữa vectơ câu hỏi và vectơ tài liệu.</p>
+              <p>Hệ thống lựa chọn tối đa ba đoạn học liệu liên quan để cung cấp cho mô hình ngôn ngữ lớn làm ngữ cảnh hình thành câu trả lời.</p>
+              <p>Chẳng hạn, khi sinh viên đặt câu hỏi về lỗi truy cập phần tử vượt quá giới hạn của mảng, trợ lý có thể truy xuất những nội dung liên quan đến quy tắc đánh chỉ số và điều kiện dừng của vòng lặp. Từ đó, mô hình giải thích nguyên nhân lỗi dựa trên kiến thức của khóa học.</p>
+              <p>Giá trị của RAG trong hệ thống là tạo điều kiện để sinh viên tiếp cận phản hồi có căn cứ từ học liệu và chủ động điều chỉnh lời giải.</p>
+              <p>Trong phạm vi đồ án, chức năng này đã được tích hợp vào hệ thống. Tuy nhiên, việc đánh giá định lượng mức độ chính xác và khả năng cải thiện kết quả học tập của trợ lý vẫn cần được tiếp tục thực hiện trong những nghiên cứu tiếp theo.</p>
+            </div>
+          </article>
+
+          <article class="slide-card is-priority" id="deep-34" data-slide-title="34. Tổng hợp con số cần ghi nhớ khi bảo vệ">
+            <div class="slide-top">
+              <div>
+                <div class="slide-kicker">
+                  <span class="slide-num">MỤC 34</span>
+                  <span class="priority-tag">Cheat-sheet</span>
+                </div>
+                <h3 class="slide-title">Tổng hợp những con số cần ghi nhớ khi bảo vệ</h3>
+              </div>
+            </div>
+            <div class="script-body">
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Bảng tổng hợp 34 con số cần ghi nhớ">
+                <table>
+                  <thead><tr><th>Thông số</th><th>Giá trị</th></tr></thead>
+                  <tbody>
+                    <tr><th>Đặc trưng trạng thái RL</th><td>67</td></tr>
+                    <tr><th>Chủ đề / Mức khó mô phỏng / Hành động</th><td>8 / 5 / 40</td></tr>
+                    <tr><th>Độ dài chuỗi / Số môi trường mô phỏng</th><td>20 lượt / 4</td></tr>
+                    <tr><th>Mạng nơ-ron / Batch size</th><td>2 lớp × 128 / 128</td></tr>
+                    <tr><th>Alpha vòng A/B–C2 / vòng R2</th><td>2 / 5</td></tr>
+                    <tr><th>Gamma / Epoch</th><td>1 / 15 và 30</td></tr>
+                    <tr><th>Hành động ghi trong C2 / Độ bao phủ C2</th><td>19/40 / 47,5%</td></tr>
+                    <tr><th>Ngưỡng tiên quyết A/B–H2 / R2</th><td>60% / 55%</td></tr>
+                    <tr><th>ACcoding ban đầu</th><td>4.046.652 lượt nộp</td></tr>
+                    <tr><th>ACcoding sau xử lý / Chuỗi</th><td>975.260 bước / 48.763 chuỗi</td></tr>
+                    <tr><th>CQL hơn DQN vòng đầu / vòng xác nhận</th><td>3,086 / 0,675 điểm %</td></tr>
+                    <tr><th>CQL hơn CQL không phạt tại A / B</th><td>3,73 / 3,59 điểm %</td></tr>
+                    <tr><th>Rule-based hơn CQL tại A/B</th><td>1,855 điểm %</td></tr>
+                    <tr><th>Ngưỡng ý nghĩa thực tiễn</th><td>2 điểm %</td></tr>
+                    <tr><th>Lượt nộp hệ thống đồ án / Hợp lệ Familiarity</th><td>3.546 / 3.407</td></tr>
+                    <tr><th>Độ chính xác Familiarity / Cơ sở / AUC</th><td>79,72% / 79,81% / 0,598</td></tr>
+                    <tr><th>RAG Top-K / Sự kiện hỏi / Timeout</th><td>3 / 1.883 / 30 giây</td></tr>
+                    <tr><th>Mã bài báo TAIMMA 2027</th><td>520</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <div class="callout callout-key" id="deep-message">
+            <div class="callout-label">Thông điệp khoa học quan trọng nhất</div>
+            <h3>Cần truyền đạt đến Hội đồng</h3>
+            <blockquote>
+              LearnSmart AI tiếp cận cá nhân hóa giáo dục thông qua hai hướng bổ trợ. Học tăng cường ngoại tuyến được nghiên cứu nhằm tối ưu hóa trình tự lựa chọn bài tập dựa trên lợi ích dài hạn, trong khi RAG hỗ trợ người học tiếp cận kiến thức phù hợp với ngữ cảnh hiện tại. Kết quả nghiên cứu cung cấp bằng chứng về lợi ích của thành phần bảo thủ trong CQL, đồng thời chỉ ra giới hạn của phương pháp và sự cần thiết của việc kết hợp tri thức sư phạm với mô hình học máy.
+            </blockquote>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Glass Dock -->
+  <nav class="bottom-dock" aria-label="Điều khiển nhanh trên điện thoại">
+    <div class="dock-group">
+      <button type="button" class="dock-btn" id="prev-slide-btn" aria-label="Mục trước">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+        <span>Trước</span>
+      </button>
+      <button type="button" class="dock-btn" id="next-slide-btn" aria-label="Mục tiếp theo">
+        <span>Tiếp</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="dock-group">
+      <button type="button" class="dock-timer" id="timer-btn" aria-label="Bấm giờ luyện tập 10 phút">
+        <span class="timer-dot" aria-hidden="true"></span>
+        <span id="timer-display">00:00</span>
+      </button>
+      <button type="button" class="dock-btn" id="timer-reset-btn" aria-label="Đặt lại đồng hồ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOC Bottom Sheet -->
+  <dialog id="toc-dialog" aria-labelledby="toc-title">
+    <div class="sheet-head">
+      <h3 id="toc-title">Mục lục</h3>
+      <button type="button" class="pill-btn" id="close-toc-btn" aria-label="Đóng mục lục">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="toc-container"></div>
+  </dialog>
+
+  <!-- Display Settings Sheet -->
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="sheet-head">
+      <h3 id="settings-title">Tùy chỉnh hiển thị</h3>
+      <button type="button" class="pill-btn" id="close-settings-btn" aria-label="Đóng cài đặt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Chế độ màu</div>
+          <div class="setting-sub">Tự động theo hệ thống hoặc cố định</div>
+        </div>
+        <div class="segmented" role="group" aria-label="Chọn chế độ màu">
+          <button type="button" data-theme-choice="light dark" aria-pressed="true">Hệ thống</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Sáng</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Tối</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Màu nền giấy</div>
+          <div class="setting-sub">Vàng dịu mắt khi đọc lâu (chế độ sáng)</div>
+        </div>
+        <div class="segmented" role="group" aria-label="Chọn nền giấy">
+          <button type="button" data-paper-choice="default" aria-pressed="true">Ngà</button>
+          <button type="button" data-paper-choice="sepia" aria-pressed="false">Sepia</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Cỡ chữ lời thoại</div>
+          <div class="setting-sub">Phóng to để liếc nhanh khi đứng bảo vệ</div>
+        </div>
+        <div class="segmented" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <button type="button" id="font-dec-btn" aria-label="Giảm cỡ chữ">A-</button>
+          <button type="button" id="font-reset-btn" aria-label="Cỡ chữ mặc định">100%</button>
+          <button type="button" id="font-inc-btn" aria-label="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // Render KaTeX formulas once deferred scripts load
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+
+    // Scroll progress fallback
+    if (!CSS.supports("animation-timeline", "scroll()")) {
+      const progress = document.getElementById("scroll-progress");
+      const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+        progress.style.transform = `scaleX(${pct})`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+    }
+
+    // Tabs + Find-in-page beforematch support
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const tocDialog = document.getElementById("toc-dialog");
+    const settingsDialog = document.getElementById("settings-dialog");
+    const tocContainer = document.getElementById("toc-container");
+    const tocTitle = document.getElementById("toc-title");
+    const activePartLabel = document.getElementById("active-part-label");
+    const activeSlideLabel = document.getElementById("active-slide-label");
+
+    let activePanel = panels[0];
+    let currentCards = [];
+    let currentSlideIndex = 0;
+    let observer = null;
+
+    const setCurrentSlide = (idx) => {
+      if (!currentCards.length) return;
+      currentCards.forEach((s, i) => s.classList.toggle("is-current", i === idx));
+      currentSlideIndex = idx;
+      const el = currentCards[idx];
+      const part = el.closest(".part-section")?.getAttribute("data-part");
+      if (part) activePartLabel.textContent = part;
+      activeSlideLabel.textContent = el.getAttribute("data-slide-title") || "";
+    };
+
+    const rebuildTocAndObserver = () => {
+      if (observer) observer.disconnect();
+      tocContainer.innerHTML = "";
+      currentCards = Array.from(activePanel.querySelectorAll(".slide-card"));
+      tocTitle.textContent = activePanel.id === "panel-script"
+        ? "Mục lục — Kịch bản 20 Slide"
+        : "Mục lục — Chuyên sâu RL · CQL · RAG";
+
+      activePanel.querySelectorAll(".part-section").forEach((sec) => {
+        const groupTitle = document.createElement("div");
+        groupTitle.className = "toc-group-title";
+        groupTitle.textContent = sec.getAttribute("data-part");
+        tocContainer.appendChild(groupTitle);
+
+        const ul = document.createElement("ul");
+        ul.className = "toc-list";
+
+        const cardsInPart = sec.querySelectorAll(".slide-card");
+        if (cardsInPart.length > 0) {
+          cardsInPart.forEach((card) => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.className = "toc-link";
+            a.href = `#${card.id}`;
+            const num = card.querySelector(".slide-num")?.textContent || "";
+            const title = card.querySelector(".slide-title")?.textContent || "";
+            const time = card.querySelector(".time-badge")?.textContent || "";
+            a.innerHTML = `<span><strong>${num}</strong> ${title}</span>${time ? `<span class="toc-time">${time}</span>` : ""}`;
+            a.addEventListener("click", () => tocDialog.close());
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+        } else {
+          [
+            { href: "#arg-table-title", label: "5 luận điểm khoa học cần nhấn mạnh", time: "Ghi nhớ" },
+            { href: "#key-conclusion", label: "Câu kết luận khoa học quan trọng nhất", time: "Nhấn giọng" },
+            { href: "#timing-note", label: "Lưu ý về thời gian", time: "10:00" }
+          ].forEach((item) => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.className = "toc-link";
+            a.href = item.href;
+            a.innerHTML = `<span>${item.label}</span><span class="toc-time">${item.time}</span>`;
+            a.addEventListener("click", () => tocDialog.close());
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+        }
+        tocContainer.appendChild(ul);
+      });
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((en) => en.isIntersecting)
+            .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+          if (visible.length > 0) {
+            const idx = currentCards.indexOf(visible[0].target);
+            if (idx !== -1) setCurrentSlide(idx);
+          }
+        },
+        { rootMargin: "-18% 0px -65% 0px", threshold: 0.01 }
+      );
+      currentCards.forEach((c) => observer.observe(c));
+      if (currentCards.length) setCurrentSlide(0);
+    };
+
+    const selectTab = (targetTab, scrollTop = true) => {
+      tabs.forEach((tab) => {
+        const isSelected = tab === targetTab;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.toggleAttribute("focusgroupstart", isSelected);
+      });
+
+      panels.forEach((panel) => {
+        const isMatch = panel.getAttribute("aria-labelledby") === targetTab.id;
+        if (isMatch) {
+          panel.removeAttribute("hidden");
+          panel.setAttribute("tabindex", "0");
+          activePanel = panel;
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          panel.removeAttribute("tabindex");
+        }
+      });
+
+      targetTab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+      rebuildTocAndObserver();
+      if (scrollTop) window.scrollTo({ top: 0, behavior: "auto" });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => selectTab(tab, true));
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => {
+        const ownerTab = document.getElementById(panel.getAttribute("aria-labelledby"));
+        if (ownerTab) selectTab(ownerTab, false);
+      });
+    });
+
+    rebuildTocAndObserver();
+
+    // Dialog open/close + backdrop light-dismiss
+    document.getElementById("open-toc-btn").addEventListener("click", () => tocDialog.showModal());
+    document.getElementById("close-toc-btn").addEventListener("click", () => tocDialog.close());
+    document.getElementById("open-settings-btn").addEventListener("click", () => settingsDialog.showModal());
+    document.getElementById("close-settings-btn").addEventListener("click", () => settingsDialog.close());
+
+    [tocDialog, settingsDialog].forEach((dlg) => {
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    });
+
+    // Focus mode toggle
+    const focusBtn = document.getElementById("focus-btn");
+    focusBtn.addEventListener("click", () => {
+      const enabled = document.body.classList.toggle("focus-mode");
+      focusBtn.classList.toggle("is-active", enabled);
+      focusBtn.setAttribute("aria-pressed", String(enabled));
+    });
+
+    // Prev/Next navigation within active tab
+    const scrollToCard = (idx) => {
+      if (!currentCards.length) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      setCurrentSlide(idx);
+      currentCards[idx].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    };
+
+    document.getElementById("prev-slide-btn").addEventListener("click", () => {
+      scrollToCard(Math.max(0, currentSlideIndex - 1));
+    });
+
+    document.getElementById("next-slide-btn").addEventListener("click", () => {
+      scrollToCard(Math.min(currentCards.length - 1, currentSlideIndex + 1));
+    });
+
+    // 10-minute rehearsal timer
+    const timerBtn = document.getElementById("timer-btn");
+    const timerDisplay = document.getElementById("timer-display");
+    const timerResetBtn = document.getElementById("timer-reset-btn");
+    let elapsedSec = 0;
+    let timerId = null;
+
+    const renderTimer = () => {
+      const mins = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+      const secs = String(elapsedSec % 60).padStart(2, "0");
+      timerDisplay.textContent = `${mins}:${secs}`;
+      timerBtn.classList.toggle("is-overtime", elapsedSec >= 600);
+    };
+
+    timerBtn.addEventListener("click", () => {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+        timerBtn.classList.remove("is-running");
+      } else {
+        timerBtn.classList.add("is-running");
+        timerId = setInterval(() => {
+          elapsedSec += 1;
+          renderTimer();
+        }, 1000);
+      }
+    });
+
+    timerResetBtn.addEventListener("click", () => {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      elapsedSec = 0;
+      timerBtn.classList.remove("is-running", "is-overtime");
+      renderTimer();
+    });
+
+    // Theme selector
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const themeBtns = Array.from(document.querySelectorAll("[data-theme-choice]"));
+
+    const applySchemeChoice = (choice, persist = true) => {
+      metaScheme.content = choice;
+      themeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === choice)));
+      if (persist) {
+        try {
+          if (choice === "light dark") localStorage.removeItem("color-scheme");
+          else localStorage.setItem("color-scheme", choice);
+        } catch (_) {}
+      }
+    };
+
+    applySchemeChoice(metaScheme.content || "light dark", false);
+    themeBtns.forEach((btn) => btn.addEventListener("click", () => applySchemeChoice(btn.dataset.themeChoice, true)));
+    window.addEventListener("storage", (e) => {
+      if (e.key === "color-scheme") applySchemeChoice(e.newValue || "light dark", false);
+    });
+
+    // Paper tone selector
+    const paperBtns = Array.from(document.querySelectorAll("[data-paper-choice]"));
+    const applyPaper = (paper, persist = true) => {
+      if (paper === "sepia") document.documentElement.setAttribute("data-paper", "sepia");
+      else document.documentElement.removeAttribute("data-paper");
+      paperBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.paperChoice === paper)));
+      if (persist) {
+        try { localStorage.setItem("script-paper", paper); } catch (_) {}
+      }
+    };
+
+    try {
+      if (localStorage.getItem("script-paper") === "sepia") applyPaper("sepia", false);
+    } catch (_) {}
+    paperBtns.forEach((btn) => btn.addEventListener("click", () => applyPaper(btn.dataset.paperChoice, true)));
+
+    // Font scale controls
+    let fontScale = 1;
+    try {
+      const savedScale = parseFloat(localStorage.getItem("script-font-scale"));
+      if (!Number.isNaN(savedScale) && savedScale >= 0.85 && savedScale <= 1.45) fontScale = savedScale;
+    } catch (_) {}
+
+    const fontResetBtn = document.getElementById("font-reset-btn");
+    const updateFontScale = (next) => {
+      fontScale = Math.min(1.45, Math.max(0.85, Math.round(next * 100) / 100));
+      document.documentElement.style.setProperty("--font-scale", String(fontScale));
+      fontResetBtn.textContent = `${Math.round(fontScale * 100)}%`;
+      try { localStorage.setItem("script-font-scale", String(fontScale)); } catch (_) {}
+    };
+    updateFontScale(fontScale);
+
+    document.getElementById("font-dec-btn").addEventListener("click", () => updateFontScale(fontScale - 0.1));
+    document.getElementById("font-inc-btn").addEventListener("click", () => updateFontScale(fontScale + 0.1));
+    fontResetBtn.addEventListener("click", () => updateFontScale(1));
+  </script>
+</body>
+</html>
