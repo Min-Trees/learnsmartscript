@@ -196,6 +196,8 @@
       accent-color: var(--accent);
       scrollbar-color: var(--text-muted) transparent;
       -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -210,8 +212,10 @@
       line-height: 1.65;
       text-align: start;
       overflow-wrap: break-word;
+      overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Scroll progress hairline */
@@ -256,12 +260,19 @@
     .topbar-inner {
       max-width: 66ch;
       margin-inline: auto;
-      min-block-size: 52px;
-      padding: 6px 16px 4px;
+      min-block-size: 50px;
+      padding: 6px 12px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .topbar-inner {
+        padding: 6px 16px 4px;
+        gap: 12px;
+      }
     }
 
     .topbar-meta {
@@ -337,39 +348,50 @@
     .tablist-wrap {
       max-width: 66ch;
       margin-inline: auto;
-      padding: 0 16px;
+      padding: 0 8px;
+    }
+
+    @media (min-width: 540px) {
+      .tablist-wrap {
+        padding: 0 16px;
+      }
     }
 
     .tablist {
-      display: flex;
-      overflow-x: auto;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 4px;
-      scroll-snap-type: inline proximity;
     }
-
-    .tablist::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       position: relative;
-      flex: 1 0 auto;
+      min-width: 0;
       appearance: none;
       border: none;
       background: transparent;
       color: var(--text-muted);
       min-block-size: 44px;
-      padding: 8px 14px;
+      padding: 8px 6px;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      scroll-snap-align: start;
+      overflow: hidden;
+      text-overflow: ellipsis;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 5px;
       touch-action: manipulation;
+    }
+
+    @media (min-width: 480px) {
+      .tab-btn {
+        font-size: 0.85rem;
+        padding: 8px 14px;
+        gap: 7px;
+      }
     }
 
     .tab-btn[aria-selected="true"] {
@@ -386,11 +408,17 @@
 
     .tab-badge {
       font-family: var(--font-mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       padding: 1px 6px;
       border-radius: 999px;
       background: var(--bg-subtle);
       color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 430px) {
+      .tab-badge { display: none; }
+      #focus-btn span { display: none; }
     }
 
     .tab-btn[aria-selected="true"] .tab-badge {
@@ -398,19 +426,31 @@
       color: var(--accent);
     }
 
-    /* Tab Panel Container (no padding/border directly on [role="tabpanel"]) */
+    /* Tab Panel Container (block flow prevents CSS Grid intrinsic width blowout on mobile) */
     .panels-grid {
-      display: grid;
+      display: block;
+      width: 100%;
+      max-width: 100%;
     }
 
     .panels-grid > [role="tabpanel"] {
-      grid-area: 1 / 1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .panel-inner {
+      width: 100%;
       max-width: 64ch;
+      min-width: 0;
       margin-inline: auto;
-      padding: 16px 16px 24px;
+      padding: 12px 12px 24px;
+    }
+
+    @media (min-width: 540px) {
+      .panel-inner {
+        padding: 18px 16px 28px;
+      }
     }
 
     /* Editorial Hero Cover */
@@ -419,9 +459,18 @@
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 20px 18px;
+      border-radius: 18px;
+      padding: 16px 15px 15px;
       box-shadow: var(--shadow-card);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 540px) {
+      .hero {
+        border-radius: 22px;
+        padding: 22px 20px 18px;
+      }
     }
 
     .hero::before {
@@ -473,17 +522,24 @@
 
     .hero-meta {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       margin: 0;
     }
 
-    @media (min-width: 500px) {
+    .hero-meta-row:last-child {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 520px) {
       .hero-meta {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
+      }
+      .hero-meta-row:last-child {
+        grid-column: auto;
       }
     }
 
@@ -583,11 +639,20 @@
       position: relative;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 16px;
+      padding: 15px 14px;
       margin-bottom: 12px;
+      min-width: 0;
+      max-width: 100%;
       box-shadow: var(--shadow-card);
       transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+
+    @media (min-width: 540px) {
+      .slide-card {
+        border-radius: 18px;
+        padding: 18px 20px;
+      }
     }
 
     body.focus-mode .slide-card:not(.is-current) {
@@ -700,19 +765,26 @@
     .math-box {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 14px;
+      border-radius: 12px;
+      padding: 8px 10px;
       margin: 10px 0 14px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       max-width: 100%;
     }
 
     .katex-display {
-      margin: 0.4em 0 !important;
+      margin: 0.35em 0 !important;
       overflow-x: auto;
       overflow-y: hidden;
       padding-block: 4px;
       max-width: 100%;
+    }
+
+    @media (max-width: 480px) {
+      .katex-display {
+        font-size: 0.88em;
+      }
     }
 
     /* Inline Mini Callouts inside Deep Dive */
@@ -842,10 +914,24 @@
       flex-direction: column;
       align-items: center;
       gap: 5px;
+      min-width: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 8px;
+      padding: 7px 6px;
+    }
+
+    @media (max-width: 420px) {
+      .flow-branch.cols-3 {
+        gap: 5px;
+      }
+      .flow-branch.cols-3 .flow-branch-col {
+        padding: 6px 4px;
+      }
+      .flow-branch.cols-3 .flow-node {
+        font-size: 0.72rem;
+        padding: 5px 4px;
+      }
     }
 
     .flow-branch-tag {
@@ -971,7 +1057,10 @@
     }
 
     .table-wrapper {
-      overflow: auto;
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       max-inline-size: 100%;
       margin: 10px 0 14px;
       border: 1px solid var(--border);
@@ -983,6 +1072,31 @@
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
+    }
+
+    @media (max-width: 480px) {
+      thead th,
+      tbody th,
+      tbody td {
+        padding: 8px 9px;
+        font-size: 0.81rem;
+      }
+      table:not(.table-stackable) thead th:not(:first-child) {
+        white-space: nowrap;
+      }
+      table:not(.table-stackable) tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 1;
+        background: var(--bg-surface);
+        border-inline-end: 1px solid var(--border);
+      }
+      table:not(.table-stackable) thead th:first-child {
+        position: sticky;
+        inset-inline-start: 0;
+        z-index: 2;
+        border-inline-end: 1px solid var(--border-strong);
+      }
     }
 
     thead th {
@@ -1229,18 +1343,26 @@
     /* Bottom Sheet Dialogs */
     dialog {
       border: 1px solid var(--border-strong);
-      border-radius: 24px 24px 0 0;
+      border-radius: 22px 22px 0 0;
       background: var(--bg-surface);
       color: var(--text-primary);
-      width: min(100%, 64ch);
-      max-block-size: 84dvh;
+      width: 100%;
+      max-inline-size: 100%;
+      max-block-size: 82dvh;
       margin: auto auto 0;
       padding: 0;
       box-shadow: var(--shadow-dock);
     }
 
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
     @media (min-width: 600px) {
       dialog {
+        width: min(100%, 64ch);
+        max-inline-size: min(100%, 64ch);
         border-radius: 22px;
         margin: auto;
       }
@@ -1252,11 +1374,10 @@
     }
 
     .sheet-head {
-      position: sticky;
-      top: 0;
+      flex-shrink: 0;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-      padding: 14px 18px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1270,8 +1391,11 @@
     }
 
     .sheet-body {
-      padding: 14px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 12px 16px calc(22px + env(safe-area-inset-bottom, 0px));
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .toc-group-title {
@@ -2437,7 +2561,8 @@
               <h4>7.1. Công thức trong nghiên cứu mô phỏng</h4>
               <p>Theo phương trình (1) của bài báo:</p>
               <div class="math-box">
-                \[ S_i=\frac{1}{20}\sum_{j=1}^{20}y_{ij} \qquad \boxed{G_i(\pi)=S_{i,post}(\pi)-S_{i,pre}} \]
+                \[ S_i=\frac{1}{20}\sum_{j=1}^{20}y_{ij} \]
+                \[ \boxed{G_i(\pi)=S_{i,post}(\pi)-S_{i,pre}} \]
                 \[ r_t=\begin{cases} 0 & t=0,\ldots,18\\ S_{post}-S_{pre} & t=19 \end{cases} \]
               </div>
               <p>Bài báo đánh chỉ số từ 0 nên bước 19 tương ứng lượt học thứ 20. Ví dụ: trước học 12/20 (60%), sau học 15/20 (75%) \(\Rightarrow G=\frac{15}{20}-\frac{12}{20}=0,15\), quy đổi sang điểm phần trăm là \(\boxed{G_{\mathrm{pp}}=100\times0,15=15}\).</p>
@@ -2485,7 +2610,7 @@
               <p>Theo mục 3.2 của bài báo (trong một số slide, mục tiêu \(z\) được ký hiệu là \(y\)):</p>
               <div class="math-box">\[ \boxed{z=r+\gamma(1-d)\max_b Q_{\bar{\theta}}(s',b)} \]</div>
               <p><strong>9.2. Trạng thái hiện tại \(s\) nằm ở đâu?</strong> Xuất hiện trong phần dự đoán \(Q_\theta(s,a)\) khi ghép thành hàm sai số:</p>
-              <div class="math-box">\[ \boxed{ E=\left[Q_\theta(s,a)-\left(r+\gamma(1-d)\max_b Q_{\bar{\theta}}(s',b)\right)\right]^2 } \]</div>
+              <div class="math-box">\[ \boxed{ \begin{aligned} E=\Big[Q_\theta(s,a)-\big(r+{}\gamma(1-d)&\\ \max_b Q_{\bar{\theta}}(s',b)\big)\Big]^2& \end{aligned} } \]</div>
 
               <h4>9.3. Ví dụ về lan truyền phần thưởng (Bootstrap)</h4>
               <p>Chuỗi 5 lượt với phần thưởng cuối \(r_5=0,15\) (các lượt 1–4 có \(r=0\)): ở lượt cuối \(z_5=0,15+1(1-1)\max Q=0,15\); ở lượt 4, \(z_4=0+1(1-0)\times0,15=0,15\).</p>
@@ -2552,9 +2677,9 @@
               </div>
             </div>
             <div class="script-body">
-              <p>Theo phương trình (2) của bài báo (\(L_{CQL}=E+\alpha P\)):</p>
+              <p>Theo phương trình (2) của bài báo <span style="white-space:nowrap">(\(L_{CQL}=E+\alpha P\)):</span></p>
               <div class="math-box">
-                \[ \boxed{ \begin{aligned} L_{CQL}={}&\mathbb E_D[(Q_\theta(s,a)-z)^2] +\alpha\mathbb E_D\left[\ln\sum_b e^{Q_\theta(s,b)}-Q_\theta(s,a)\right] \end{aligned} } \]
+                \[ \boxed{ \begin{gathered} L_{CQL}=\mathbb E_D[(Q_\theta(s,a)-z)^2] \\ +\,\alpha\mathbb E_D\!\left[\ln\sum_b e^{Q_\theta(s,b)}-Q_\theta(s,a)\right] \end{gathered} } \]
               </div>
               <ul>
                 <li><strong>Sai số Bellman \(E\):</strong> đánh giá chênh lệch giữa dự đoán và mục tiêu; hỗ trợ mạng học giá trị và truyền phần thưởng tương lai.</li>
@@ -2564,7 +2689,8 @@
               <h4>11.4. Ví dụ tính toán CQL cụ thể</h4>
               <p>Giả sử hành động A được ghi nhận, hành động B thiếu dữ liệu, \(Q(A)=2\), \(z=3\), \(\alpha=2\). Theo quy ước có hệ số \(1/2\) trên slide báo cáo:</p>
               <div class="math-box">
-                \[ E=\frac{1}{2}(2-3)^2=0,5 \qquad P=\ln(1+e^{Q(B)-2}) \]
+                \[ E=\frac{1}{2}(2-3)^2=0,5 \]
+                \[ P=\ln(1+e^{Q(B)-2}) \]
               </div>
               <div class="table-wrapper" tabindex="0" role="region" aria-label="So sánh 2 trường hợp tính CQL">
                 <table>
@@ -2676,7 +2802,10 @@
               <p>Khi \(x_k\) tăng từ −2 lên 2, dư địa tiến bộ \(R_k\) giảm từ 0,8581 xuống 0,1419, hạn chế hiện tượng sinh lợi ích lớn khi luyện mãi nội dung đã thành thạo.</p>
 
               <h4>14.2. Mức độ sẵn sàng của C-R2 (Phương trình 6)</h4>
-              <div class="math-box">\[ \boxed{r_C=0,95\sigma\left(1,8[F(U)+0,6]\right)} \qquad F(S)=\frac{\operatorname{mean}(S)+\min(S)}{2} \]</div>
+              <div class="math-box">
+                \[ \boxed{r_C=0,95\sigma\left(1,8[F(U)+0,6]\right)} \]
+                \[ F(S)=\frac{\operatorname{mean}(S)+\min(S)}{2} \]
+              </div>
               <p>Ví dụ với \(U=[0,2;0,4;0,6;0,8;0,3;0,5;0,7;0,5]\): \(\text{Mean}=0,5\), \(\text{Min}=0,2 \Rightarrow F(U)=0,35 \Rightarrow r_C\approx 0,8045\). Với \(x_k=0,2 \Rightarrow R_k\approx 0,4551 \Rightarrow \Delta x_k\propto 0,3661\) (đây là tích hai hệ số điều chỉnh, <strong>không</strong> diễn giải là tăng 36,61% năng lực sau một bài).</p>
 
               <h4>14.3. Cấu trúc 3 tầng của D-R2</h4>
@@ -2750,7 +2879,8 @@
             <div class="script-body">
               <p>Theo phương trình (4) và (5), đặt \(u_V=Q_{\bar{\theta}}(s,a)-V(s)\) và \(u_\pi=Q_\theta(s,a)-V(s)\):</p>
               <div class="math-box">
-                \[ \boxed{L_V=\mathbb{E}\left[|\tau-\mathbf{1}_{u_V<0}|u_V^2\right]} \qquad \boxed{L_{actor}=-\mathbb{E}\left[\min(100,e^{u_\pi/T})\log\pi(a|s)\right]} \]
+                \[ \boxed{L_V=\mathbb{E}\left[|\tau-\mathbf{1}_{u_V<0}|u_V^2\right]} \]
+                \[ \boxed{L_{actor}=-\mathbb{E}\left[\min(100,e^{u_\pi/T})\log\pi(a|s)\right]} \]
               </div>
               <div class="table-wrapper" tabindex="0" role="region" aria-label="Cấu hình IQL">
                 <table>
@@ -2890,7 +3020,8 @@
             </div>
             <div class="script-body">
               <div class="math-box">
-                \[ d_i=G_i(A)-G_i(B) \qquad \bar d=\frac{1}{n}\sum_{i=1}^{n}d_i \qquad s_d=\sqrt{\frac{\sum_{i=1}^{n}(d_i-\bar d)^2}{n-1}} \]
+                \[ d_i=G_i(A)-G_i(B) \qquad \bar d=\frac{1}{n}\sum_{i=1}^{n}d_i \]
+                \[ s_d=\sqrt{\frac{\sum_{i=1}^{n}(d_i-\bar d)^2}{n-1}} \]
                 \[ \boxed{CI_{95\%}=\bar d\pm t_{0,975;n-1}\frac{s_d}{\sqrt n}} \]
               </div>
               <p>Vòng đầu dùng 10 chỉ số khối ghép cặp (9 bậc tự do); vòng xác nhận dùng 12 lần thực hiện ghép cặp. Khoảng tin cậy hoàn toàn &gt; 2 cho thấy lợi ích vượt mốc thực tiễn; nằm giữa (0, 2) là có ý nghĩa thống kê nhưng lợi ích nhỏ.</p>
@@ -2995,7 +3126,8 @@
             <div class="script-body">
               <div class="math-box">
                 \[ \boxed{\mathbf v_i=f_\theta(D_i)} \qquad \boxed{\mathbf q=f_\theta(Q)} \]
-                \[ \boxed{ Cosine(\mathbf q,\mathbf d)=\frac{\mathbf q\cdot\mathbf d}{\|\mathbf q\|\|\mathbf d\|}=\frac{\sum_{i=1}^{n}q_id_i}{\sqrt{\sum_{i=1}^{n}q_i^2}\sqrt{\sum_{i=1}^{n}d_i^2}} } \]
+                \[ \boxed{Cosine(\mathbf q,\mathbf d)=\frac{\mathbf q\cdot\mathbf d}{\|\mathbf q\|\|\mathbf d\|}} \]
+                \[ Cosine(q,d)=\frac{\sum_{i=1}^{n}q_id_i}{\sqrt{\sum_{i=1}^{n}q_i^2}\sqrt{\sum_{i=1}^{n}d_i^2}} \]
               </div>
               <p>Giá trị Cosine nằm trong \([-1, 1]\): 1 là cùng hướng, 0,8 tương đối gần hướng, 0 vuông góc, −1 ngược hướng. Điểm 0,8 không có nghĩa câu trả lời chính xác 80%.</p>
             </div>
@@ -3022,7 +3154,8 @@
                 </table>
               </div>
               <div class="math-box">
-                \[ \boxed{K=3} \qquad C=D_1\oplus D_2\oplus D_3 \qquad \boxed{Answer=LLM(Q,C)} \]
+                \[ \boxed{K=3} \qquad C=D_1\oplus D_2\oplus D_3 \]
+                \[ \boxed{Answer=LLM(Q,C)} \]
               </div>
               <div class="mini-box is-teal">
                 <div class="mini-box-title">Ví dụ phản hồi</div>
@@ -3120,8 +3253,10 @@
             </div>
             <div class="script-body">
               <div class="math-box">
-                \[ F(c)=\frac{N_{accepted}(c)}{N_{attempts}(c)} \qquad A_{valid}(s)=\{a\in A\mid\forall j\in Pre(a),m_j(s)\geq\tau\} \]
-                \[ A_{ready}(s)=\{a\in A_{valid}(s)\mid N(s,a)>0\} \qquad \boxed{a^*=\arg\max_{a\in A_{ready}(s)}Q_{CQL}(s,a)} \]
+                \[ F(c)=\frac{N_{accepted}(c)}{N_{attempts}(c)} \]
+                \[ A_{valid}(s)=\{a\in A\mid\forall j\in Pre(a),m_j(s)\geq\tau\} \]
+                \[ A_{ready}(s)=\{a\in A_{valid}(s)\mid N(s,a)>0\} \]
+                \[ \boxed{a^*=\arg\max_{a\in A_{ready}(s)}Q_{CQL}(s,a)} \]
               </div>
               <div class="table-wrapper" tabindex="0" role="region" aria-label="Ví dụ kết hợp CQL và tiên quyết">
                 <table>
